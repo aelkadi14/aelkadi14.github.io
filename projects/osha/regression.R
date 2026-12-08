@@ -9,9 +9,8 @@ library(xgboost)
 library(caTools)
 library(fastDummies)
    
-
-#data <- read.csv("C:/Users/abrady4/Documents/final_project_df2.csv")     
-data <- read.csv('Users/alainabrady/Desktop/Human Performance/final_project_df.csv')
+ 
+data <- read.csv('Users/adamel-kadi/Desktop/Human Performance/final_project_df.csv')
 
 data <- na.omit(data)
 
