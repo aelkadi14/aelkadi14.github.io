@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selected Work | Adam El-Kadi</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #100e15;
+  --panel: #17131e;
+  --ink: #f2eef8;
+  --muted: #aaa4b5;
+  --accent: #b794ff;
+  --line: #383141;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+nav, main, footer {
+  max-width: 1500px;
+  margin: auto;
+  padding: 24px 5vw;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+nav div { display: flex; gap: 24px; font-size: 12px; }
+.logo { font-size: 28px; font-weight: bold; letter-spacing: -2px; }
+.accent { color: var(--accent); }
+.eyebrow {
+  font: 11px monospace;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.hero { padding: 65px 0 35px; }
+h1 {
+  font-size: clamp(48px, 8vw, 110px);
+  letter-spacing: -.065em;
+  line-height: .95;
+  font-weight: 500;
+  margin: 24px 0;
+}
+p { color: var(--muted); line-height: 1.7; }
+.hero p { max-width: 700px; }
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 20px 0 30px;
+}
+button {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 10px 18px;
+  cursor: pointer;
+  font: 12px monospace;
+}
+button:hover, button.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: #21182e;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 18px;
+}
+.project {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  transition: transform .25s, border-color .25s;
+  overflow: hidden;
+}
+.project:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+.visual {
+  height: 165px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    linear-gradient(#b794ff0a 1px, transparent 1px),
+    linear-gradient(90deg, #b794ff0a 1px, transparent 1px),
+    radial-gradient(ellipse, #392450, #15101e 75%);
+  background-size: 25px 25px, 25px 25px, 100% 100%;
+}
+.symbol {
+  font: 70px Georgia, serif;
+  color: var(--accent);
+  text-shadow: 0 0 35px #b794ff55;
+}
+.number {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  color: var(--muted);
+  font: 11px monospace;
+}
+.content {
+  padding: 25px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+h2 {
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: -.035em;
+  margin: 12px 0;
+}
+.content p { font-size: 14px; }
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 22px;
+}
+.tag {
+  border: 1px solid var(--line);
+  padding: 5px 9px;
+  font: 10px monospace;
+  color: var(--muted);
+}
+.project-link {
+  border-top: 1px solid var(--line);
+  padding-top: 17px;
+  margin-top: auto;
+  font: 12px monospace;
+  color: var(--accent);
+}
+.pending { color: var(--muted); }
+.count { font: 11px monospace; color: var(--muted); margin-bottom: 15px; }
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 60px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  font: 11px monospace;
+  color: var(--muted);
+}
+a:hover { color: var(--accent); }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+@media(max-width:600px) {
+  nav div { gap: 12px; font-size: 10px; }
+  .hero { padding-top: 35px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .project { transition: none; }
+  .project:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">AE<span class="accent">.</span></a>
+  <div>
+    <a href="index.html">HOME</a>
+    <a class="accent" href="work.html" aria-current="page">WORK</a>
+    <a href="riemann.html">LAB</a>
+    <a href="index.html#about">ABOUT</a>
+    <a href="https://github.com/aelkadi14">GITHUB ↗</a>
+  </div>
+</nav>
+
+<main>
+  <header class="hero">
+    <div class="eyebrow">Adam El-Kadi / Selected Work</div>
+    <h1>From curiosity<br>to <span class="accent">capability.</span></h1>
+    <p>A collection of computational research, predictive intelligence,
+    statistical modeling and applied analytics. Exploring complex
+    problems through mathematics, technology and data.</p>
+  </header>
+
+  <div class="filters" aria-label="Filter projects">
+    <button class="active" data-filter="all" aria-pressed="true">All work</button>
+    <button data-filter="research" aria-pressed="false">Research</button>
+    <button data-filter="ml" aria-pressed="false">Machine Learning</button>
+    <button data-filter="sports" aria-pressed="false">Sports Analytics</button>
+    <button data-filter="business" aria-pressed="false">Business Analytics</button>
+  </div>
+
+  <div class="count" id="count" aria-live="polite"></div>
+  <section class="grid" id="projects" aria-label="Selected projects"></section>
+</main>
+
+<footer>
+  <span>ADAM EL-KADI / 2026</span>
+  <span>BUILT WITH CURIOSITY.</span>
+</footer>
+
+<script>
+const projects = [
+  {
+    title: "The Riemann Hypothesis",
+    category: "Computational Research",
+    filters: ["research"],
+    symbol: "ζ(s)",
+    description: "An interactive exploration of the Riemann zeta function, numerical convergence and Dirichlet polynomial behavior.",
+    tags: ["Python", "JavaScript", "Numerical Methods"],
+    url: "riemann.html"
+  },
+  {
+    title: "Chicago Bulls Consulting",
+    category: "Sports Intelligence",
+    filters: ["sports", "business"],
+    symbol: "◎",
+    description: "A Python-based basketball analytics and consulting project focused on the Chicago Bulls.",
+    tags: ["Python", "Basketball", "Consulting"],
+    url: null
+  },
+  {
+    title: "Workplace Injury Prediction",
+    category: "Predictive Analytics",
+    filters: ["ml", "business"],
+    symbol: "P(x)",
+    description: "Statistical and predictive modeling of workplace injury outcomes using occupational safety data.",
+    tags: ["R", "XGBoost", "Logistic Regression"],
+    url: null
+  },
+  {
+    title: "Pitcher Scouting & Pro Comparisons",
+    category: "Sports Analytics",
+    filters: ["sports"],
+    symbol: "↗",
+    description: "Data-driven pitcher scouting reports and comparisons between collegiate and professional pitchers.",
+    tags: ["R", "Pitch Tracking", "Scouting"],
+    url: null
+  },
+  {
+    title: "NFL Career Longevity",
+    category: "Predictive Modeling",
+    filters: ["sports", "ml"],
+    symbol: "E(t)",
+    description: "An investigation into professional football career longevity using player performance and injury data.",
+    tags: ["R", "Python", "Predictive Analytics"],
+    url: null
+  },
+  {
+    title: "Airline Sentiment Analysis",
+    category: "Natural Language Processing",
+    filters: ["ml", "business"],
+    symbol: "Aa",
+    description: "An analysis of passenger reviews to understand sentiment and customer experience across airlines.",
+    tags: ["R", "NLP", "Web Scraping"],
+    url: null
+  },
+  {
+    title: "Sleep & Stress",
+    category: "Machine Learning",
+    filters: ["ml"],
+    symbol: "σ",
+    description: "An exploration of sleep, lifestyle and stress through machine learning and statistical analysis.",
+    tags: ["R", "Random Forest", "XGBoost"],
+    url: null
+  },
+  {
+    title: "NBA Salary Efficiency",
+    category: "Data Analysis",
+    filters: ["sports", "business"],
+    symbol: "$",
+    description: "An investigation into NBA payroll efficiency through the integration of salary and team performance data.",
+    tags: ["R", "Data Integration", "Financial Analysis"],
+    url: null
+  },
+  {
+    title: "College Football Rankings",
+    category: "Sports Analytics",
+    filters: ["sports"],
+    symbol: "#1",
+    description: "An analytical exploration of college football rankings using FPI and CFP data.",
+    tags: ["R", "Rankings", "Statistics"],
+    url: null
+  },
+  {
+    title: "New York Rangers Analysis",
+    category: "Statistical Analysis",
+    filters: ["sports"],
+    symbol: "∑",
+    description: "An exploratory statistical analysis centered on professional hockey.",
+    tags: ["R", "Statistics", "Hockey"],
+    url: null
+  }
+];
+
+const container = document.getElementById("projects");
+const count = document.getElementById("count");
+
+function render(filter = "all") {
+  const selected = projects.filter(
+    p => filter === "all" || p.filters.includes(filter)
+  );
+
+  count.textContent = `${selected.length} PROJECTS`;
+
+  container.innerHTML = selected.map(p => `
+    <article class="project">
+      <div class="visual" aria-hidden="true">
+        <span class="number">
+          ${String(projects.indexOf(p) + 1).padStart(2, "0")}
+        </span>
+        <span class="symbol">${p.symbol}</span>
+      </div>
+      <div class="content">
+        <div class="eyebrow">${p.category}</div>
+        <h2>${p.title}</h2>
+        <p>${p.description}</p>
+        <div class="tags">
+          ${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+        </div>
+        ${p.url
+          ? `<a class="project-link" href="${p.url}">Explore project ↗</a>`
+          : `<span class="project-link pending">Publication pending</span>`
+        }
+      </div>
+    </article>
+  `).join("");
+}
+
+document.querySelectorAll(".filters button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filters button").forEach(b => {
+      b.classList.remove("active");
+      b.setAttribute("aria-pressed", "false");
+    });
+    button.classList.add("active");
+    button.setAttribute("aria-pressed", "true");
+    render(button.dataset.filter);
+  });
+});
+
+render();
+</script>
+</body>
+</html>
