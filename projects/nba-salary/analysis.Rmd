@@ -1,0 +1,243 @@
+---
+title: "Salary Efficiency Part 2"
+author: "Adam, Collin, Kristen, Max"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+Packages
+```{r}
+library(httr) 
+library(rvest) 
+library(jsonlite) 
+library(tidyverse)
+library(dplyr)
+library(ggplot2)
+library(dplyr)
+library(rvest)
+
+```
+
+##Clean up salary list
+```{r}
+BuiltInData <- read.csv("~/Downloads/salaryT.csv")
+BuiltInData <- BuiltInData %>%
+  rename(Ranking = X1, Team = X2, X = X3, XX = X4)
+
+BuiltInData <- BuiltInData %>%
+  filter(Team != "Team")
+
+BuiltInData <- BuiltInData %>%
+  pivot_wider(names_from = Year, values_from = c(Ranking, X, XX))
+
+BuiltInData <- BuiltInData %>%
+  mutate(Team = case_when(
+    Team == "Atlanta" ~ "Hawks",
+    Team == "Boston" ~ "Celtics",
+    Team == "Brooklyn" ~ "Nets",
+    Team == "Charlotte" ~ "Hornets",
+    Team == "Chicago" ~ "Bulls",
+    Team == "Cleveland" ~ "Cavs",
+    Team == "Dallas" ~ "Mavs",
+    Team == "Denver" ~ "Nuggets",
+    Team == "Detroit" ~ "Pistons",
+    Team == "Golden State" ~ "Warriors",
+    Team == "Houston" ~ "Rockets",
+    Team == "Indiana" ~ "Pacers",
+    Team == "LA Clippers" ~ "Clippers",
+    Team == "LA Lakers" ~ "Lakers",
+    Team == "Memphis" ~ "Grizzlies",
+    Team == "Miami" ~ "Heat",
+    Team == "Milwaukee" ~ "Bucks",
+    Team == "Minnesota" ~ "Timberwolves",
+    Team == "New Orleans" ~ "Pelicans",
+    Team == "New York" ~ "Knicks",
+    Team == "Oklahoma City" ~ "Thunder",
+    Team == "Orlando" ~ "Magic",
+    Team == "Philadelphia" ~ "Sixers",
+    Team == "Phoenix" ~ "Suns",
+    Team == "Portland" ~ "Blazers",
+    Team == "Sacramento" ~ "Kings",
+    Team == "San Antonio" ~ "Spurs",
+    Team == "Toronto" ~ "Raptors",
+    Team == "Utah" ~ "Jazz",
+    Team == "Washington" ~ "Wizards"))
+```
+
+#Regular Season Standings
+```{r}
+scrape_standings <- function(url, year) {
+  espn <- read_html(url)
+  tables <- espn %>% 
+    html_nodes("table") %>% 
+    html_table()
+  
+tableT <- tables[[1]]
+tableR <- tables[[2]]
+  
+combined_table <- cbind(tableT, tableR) %>% 
+    mutate(Year = year) %>% 
+    select(Year, everything())
+  
+  return(combined_table)
+}
+
+urls <- c(
+  "https://www.espn.com/nba/standings/_/season/2024/group/league",
+  "https://www.espn.com/nba/standings/_/season/2023/group/league",
+  "https://www.espn.com/nba/standings/_/season/2022/group/league",
+  "https://www.espn.com/nba/standings/_/season/2021/group/league",
+  "https://www.espn.com/nba/standings/_/season/2020/group/league",
+  "https://www.espn.com/nba/standings/_/season/2019/group/league",
+  "https://www.espn.com/nba/standings/_/season/2018/group/league",
+  "https://www.espn.com/nba/standings/_/season/2017/group/league",
+  "https://www.espn.com/nba/standings/_/season/2016/group/league",
+  "https://www.espn.com/nba/standings/_/season/2015/group/league",
+  "https://www.espn.com/nba/standings/_/season/2014/group/league",
+  "https://www.espn.com/nba/standings/_/season/2013/group/league",
+  "https://www.espn.com/nba/standings/_/season/2012/group/league",
+  "https://www.espn.com/nba/standings/_/season/2011/group/league",
+  "https://www.espn.com/nba/standings/_/season/2010/group/league"
+)
+
+years <- c("2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016", "2015", "2014", "2013", "2012", "2011", "2010")
+
+standings_tables <- mapply(scrape_standings, urls, years, SIMPLIFY = FALSE)
+espn_results_table <- bind_rows(standings_tables)
+```
+
+#Combine/Clean Results Data
+```{r}
+espn_results_table <- espn_results_table %>% 
+  rename(Team = Var.1)
+
+espn_results_table$Team <- sub(".*--", "", espn_results_table$Team)
+espn_results_table$Team <- sub("^[A-Z]+", "", espn_results_table$Team)
+espn_results_table$Team <- sub(".* ", "", espn_results_table$Team)
+
+espn_results_table$Team <- gsub("76ers", "Sixers", espn_results_table$Team)
+espn_results_table$Team <- gsub("Mavericks", "Mavs", espn_results_table$Team)
+espn_results_table$Team <- gsub("Caveliers", "Cavs", espn_results_table$Team)
+
+results_salaryT <- inner_join(espn_results_table, BuiltInData, by = "Team")
+```
+
+#Final Data Cleaning and Parsing
+```{r}
+library(zoo)
+library(dplyr)
+# Model Trials and more Data Cleaning
+dataset <- results_salaryT
+fdataset <- dataset %>%
+  select(Year, Team, W, L, PCT, Ranking_2014, Ranking_2015, Ranking_2016, 
+         Ranking_2017, Ranking_2018, Ranking_2020, Ranking_2017, Ranking_2022, 
+         Ranking_2023, X_2014, X_2015, X_2016, X_2017, X_2018, X_2020, X_2021, X_2022, X_2023)
+
+final_dataset <- fdataset %>%
+  rename(Payroll2014 = X_2014,
+         Payroll2015 = X_2015,
+         Payroll2016 = X_2016,
+         Payroll2017 = X_2017,
+         Payroll2018 = X_2018,
+         Payroll2020 = X_2020,
+         Payroll2017 = X_2017,
+         Payroll2022 = X_2022,
+         Payroll2023 = X_2023)
+
+
+final_dataset <- final_dataset %>%
+  mutate(across(Payroll2014:Payroll2023, parse_number)) %>% 
+  mutate(Average_Payroll = (Payroll2014 +
+         Payroll2015 + Payroll2016 +
+         Payroll2017 + Payroll2018 + 
+         Payroll2020 + Payroll2022 +
+         Payroll2022 + Payroll2023)/9)
+```
+
+#Rank assessing and initial plots
+```{r}
+final_data <- final_dataset[30:318,]
+final_data$Record_Rank <- c(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,
+                               1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,
+                               1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,
+                               1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,
+                               1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,
+                               1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,
+                               1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,
+                               1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,
+                               1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,
+                               1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28)
+final_data <- final_data %>%
+  select(Record_Rank, everything()) 
+
+final_data <- final_data[,-21]
+
+write_csv(final_data, "final_data.csv")
+
+
+plottest1 <- final_data[1:29,]
+ggplot(plottest1, aes(x = Payroll2023, y = Record_Rank)) + 
+  geom_point() + geom_smooth() + theme_minimal()
+
+# Our initial graph shows very simply that the highest payroll did NOT dictate team record very well.
+# Test this by looking at the linear model
+summary(lm(Record_Rank ~ Payroll2023, plottest1))
+
+# The payroll actually had a significant NEGATIVE effect on the team record rank. This means that as payroll increases, the more likely you are to improve your standing, since a lower number rank is better than a higher number rank.
+
+# Let's see if the payroll trends have led to better success over the past years by using the average payroll
+
+ggplot(plottest1, aes(x = Average_Payroll, y = Record_Rank)) + geom_point() + geom_smooth() +theme_minimal()
+
+# The line of best fit is almost flat-lined, showing low correlation. There is no need to create a model for this
+```
+
+Final Models and Plots
+```{r}
+# Let's run some models to figure out which year was the most salary efficient league-wide
+summary(lm(Record_Rank ~ Payroll2023, plottest1))
+plottest2 <- final_data[30:58,]
+plottest3 <- final_data[59:87,]
+plottest4 <- final_data[117:145,]
+#plottest6 <- final_data[146:174,]
+plottest5 <- final_data[175:203,]
+plottest6 <- final_data[204:232,]
+plottest7 <- final_data[233:261,]
+plottest8 <- final_data[262:290,]
+plottest9 <- final_data[291:318,]
+model23 <- lm(Record_Rank ~ Payroll2023, plottest2)
+model22 <- lm(Record_Rank ~ Payroll2022, plottest3)
+#model21 <- lm(Record_Rank ~ Payroll2021, plottest3)
+model20 <- lm(Record_Rank ~ Payroll2020, plottest4)
+model18 <- lm(Record_Rank ~ Payroll2018, plottest5)
+model17 <- lm(Record_Rank ~ Payroll2017, plottest6)
+model16 <- lm(Record_Rank ~ Payroll2016, plottest6)
+model15 <- lm(Record_Rank ~ Payroll2015, plottest7)
+model14 <- lm(Record_Rank ~ Payroll2014, plottest8)
+summary(model14)
+summary(model15)
+summary(model16)
+summary(model17)
+summary(model18)
+summary(model20)
+summary(model22)
+summary(model23)
+
+# The years with the most salary significance was 2023 at a significance level of ** with a p-val of 0.00132
+# 2020 had the least efficient year
+# We've already graphed 2023, so let's visualize the single least impactful model of 2020 and compare them
+
+graph20 <- ggplot(plottest4, aes(x = Payroll2020, y = Record_Rank)) + 
+  geom_point() + geom_smooth() + theme_minimal()
+
+graph23 <- ggplot(plottest1, aes(x = Payroll2023, y = Record_Rank)) + 
+  geom_point() + geom_smooth() + theme_minimal()
+
+graph23
+graph20
+
+```

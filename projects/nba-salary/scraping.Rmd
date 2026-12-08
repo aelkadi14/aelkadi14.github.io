@@ -1,0 +1,45 @@
+---
+title: "Roster Building Project"
+author: "Adam, Collin, Kristen, Max"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+Packages
+```{r}
+library(httr) 
+library(rvest) 
+library(jsonlite) 
+library(tidyverse)
+library(dplyr)
+library(ggplot2)
+library(dplyr)
+library(rvest)
+```
+ 
+##Team salaries all years (2014 - 2018, 2020 - 2023)
+```{r}
+years <- c(2014, 2015, 2016, 2017, 2018, 2020, 2021, 2022, 2023)
+
+tables_list_salaryT <- list()
+
+for (year in years) {
+  url_salaryT <- paste0("https://hoopshype.com/salaries/", year, "-", year + 1, "/")
+  webpage_salaryT <- read_html(url_salaryT)
+  table_salaryT <- webpage_salaryT %>% 
+    html_node("table") %>% 
+    html_table()
+  
+  #print(nrow(table_salaryT))
+  tables_list_salaryT[[as.character(year)]] <- table_salaryT
+}
+
+salaryT <- bind_rows(tables_list_salaryT, .id = "Year")
+#view(salaryT)
+write.csv(salaryT, "salaryT.csv", row.names = FALSE)
+```
+
