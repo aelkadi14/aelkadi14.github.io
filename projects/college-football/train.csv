@@ -1,0 +1,109 @@
+Team,Year,SOS,SOR,FPI
+Oregon,2015,22,21,23
+Oregon,2016,14,72,61
+Oregon,2017,56,52,28
+Oregon,2018,62,29,31
+Oregon,2019,28,8,6
+Oregon,2020,52,32,17
+Oregon,2021,8,20,30
+Oregon,2022,23,13,14
+Oregon,2023,52,10,4
+Georgia,2015,44,16,19
+Georgia,2016,36,34,41
+Georgia,2017,4,2,3
+Georgia,2018,8,7,3
+Georgia,2019,12,4,5
+Georgia,2020,11,7,5
+Georgia,2021,3,1,1
+Georgia,2022,8,1,1
+Georgia,2023,23,3,2
+Boise State,2015,98,58,32
+Boise State,2016,78,36,35
+Boise State,2017,76,30,41
+Boise State,2018,69,31,29
+Boise State,2019,89,24,28
+Boise State,2020,93,37,46
+Boise State,2021,82,55,38
+Boise State,2022,102,54,54
+Boise State,2023,82,68,47
+Arizona State,2015,21,51,37
+Arizona State,2016,31,65,70
+Arizona State,2017,18,43,47
+Arizona State,2018,47,47,41
+Arizona State,2019,44,37,43
+Arizona State,2020,89,41,23
+Arizona State,2021,61,49,39
+Arizona State,2022,63,104,75
+Arizona State,2023,45,91,97
+Texas,2015,9,48,50
+Texas,2016,21,63,44
+Texas,2017,33,39,25
+Texas,2018,4,13,19
+Texas,2019,14,26,20
+Texas,2020,34,19,6
+Texas,2021,31,56,24
+Texas,2022,24,21,7
+Texas,2023,12,9,7
+Penn State,2015,56,54,49
+Penn State,2016,37,9,13
+Penn State,2017,51,8,4
+Penn State,2018,31,20,8
+Penn State,2019,36,6,7
+Penn State,2020,37,60,24
+Penn State,2021,10,37,17
+Penn State,2022,20,7,6
+Penn State,2023,22,12,5
+Notre Dame,2015,16,10,8
+Notre Dame,2016,34,80,50
+Notre Dame,2017,2,10,14
+Notre Dame,2018,23,4,3
+Notre Dame,2019,35,10,15
+Notre Dame,2020,8,4,7
+Notre Dame,2021,43,10,6
+Notre Dame,2022,33,20,17
+Notre Dame,2023,44,13,8
+Ohio State,2015,57,4,3
+Ohio State,2016,20,3,4
+Ohio State,2017,32,7,2
+Ohio State,2018,40,3,4
+Ohio State,2019,8,2,1
+Ohio State,2020,15,2,2
+Ohio State,2021,27,8,3
+Ohio State,2022,15,6,3
+Ohio State,2023,5,7,3
+Tennessee,2015,32,26,9
+Tennessee,2016,43,24,17
+Tennessee,2017,47,82,73
+Tennessee,2018,7,49,65
+Tennessee,2019,45,27,33
+Tennessee,2020,9,75,53
+Tennessee,2021,6,46,26
+Tennessee,2022,7,5,5
+Tennessee,2023,18,18,16
+Indiana,2015,54,66,72
+Indiana,2016,62,68,67
+Indiana,2017,59,66,49
+Indiana,2018,15,62,63
+Indiana,2019,58,33,36
+Indiana,2020,25,13,16
+Indiana,2021,7,93,84
+Indiana,2022,22,73,85
+Indiana,2023,6,93,80
+SMU,2015,64,109,108
+SMU,2016,65,81,92
+SMU,2017,74,70,72
+SMU,2018,71,93,97
+SMU,2019,75,28,41
+SMU,2020,83,48,67
+SMU,2021,84,50,44
+SMU,2022,68,65,62
+SMU,2023,81,29,22
+Clemson,2015,17,2,5
+Clemson,2016,9,2,2
+Clemson,2017,3,3,5
+Clemson,2018,22,1,1
+Clemson,2019,49,3,2
+Clemson,2020,20,6,3
+Clemson,2021,16,13,8
+Clemson,2022,42,14,9
+Clemson,2023,48,22,19
