@@ -1,0 +1,42 @@
+name: Dirichlet Polynomial Research
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'research/riemann/dirichlet_experiment.py'
+      - '.github/workflows/dirichlet-experiment.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      OPENBLAS_NUM_THREADS: 2
+      OMP_NUM_THREADS: 2
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install numpy==2.2.6
+
+      - name: Run Dirichlet experiment
+        run: python research/riemann/dirichlet_experiment.py
+
+      - name: Preserve experimental results
+        uses: actions/upload-artifact@v4
+        with:
+          name: dirichlet-research-results
+          path: research/riemann/results/
+          retention-days: 90
