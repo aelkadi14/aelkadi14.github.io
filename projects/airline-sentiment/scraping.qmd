@@ -1,0 +1,75 @@
+---
+title: "Airline Review Scraping"
+author: "Adam El-Kadi"
+format: html
+---
+
+
+```{python}
+# This file is desginated to scraping because if we can save it to a csv and load it in on another script, our functions will load much faster
+# Importing necessary libraries
+import requests
+from bs4 import BeautifulSoup
+import pandas as pd
+import time
+```
+
+```{python}
+# Defining urls
+aurl = "https://www.airlinequality.com/airline-reviews/american-airlines/page/"
+uurl = "https://www.airlinequality.com/airline-reviews/united-airlines/page/"
+durl = "https://www.airlinequality.com/airline-reviews/delta-air-lines/page/"
+surl = "https://www.airlinequality.com/airline-reviews/southwest-airlines/page/"
+```
+
+```{python}
+# URLs for each airline
+airlines = {
+    "American Airlines": aurl,
+    "United Airlines": uurl,
+    "Delta Airlines": durl,
+    "Southwest Airlines": surl
+}
+
+# Headers to mimic a browser request
+headers = {"User-Agent": "Mozilla/5.0"}
+
+# Number of pages to scrape per airline (10 reviews per page)
+num_pages = 100  
+
+# List to store all reviews
+data = []
+
+# Loop through each airline
+for airline, base_url in airlines.items():
+    for page in range(1, num_pages + 1):
+        url = f"{base_url}{page}/" # Construct URL
+        response = requests.get(url, headers=headers)
+        
+        # Checking scrapability (is that a word???)
+        if response.status_code != 200:
+            print(f"Failed to retrieve page {page} for {airline}")
+            continue
+        
+        soup = BeautifulSoup(response.text, "html.parser") # Parsing HTML
+        reviews = soup.find_all("div", class_="text_content")  # Extracting reviews
+        
+        # Looping through reviews to build data frame
+        for review in reviews:
+            text = review.get_text(strip=True)
+            data.append({"Airline": airline, "Review": text})
+
+        # Print status of each scraped page to check which (if any) pages failed with fun emojis
+        print(f"✅ Scraped page {page} for {airline}, total reviews collected: {len(data)}")
+
+        # Pause to prevent blocking
+        time.sleep(2)  
+
+# Convert to DataFrame
+df = pd.DataFrame(data)
+```
+```{python}
+# Write CSV
+df.to_csv("airline_reviews.csv", index=False, encoding="utf-8")
+```
+
