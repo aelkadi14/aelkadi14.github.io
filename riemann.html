@@ -1,1 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Riemann Laboratory | Adam El-Kadi</title>
+<style>
+:root {
+  color-scheme: dark;
+  --ink: #f3f0fa;
+  --muted: #aaa4b5;
+  --accent: #b794ff;
+  --line: #383141;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #100e15;
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+nav, main, footer {
+  max-width: 1500px;
+  margin: auto;
+  padding: 24px 5vw;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+nav div {
+  display: flex;
+  gap: clamp(12px, 3vw, 40px);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: -2px;
+}
+.accent { color: var(--accent); }
+.eyebrow {
+  font: 11px monospace;
+  letter-spacing: 2px;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+h1 {
+  font-size: clamp(52px, 9vw, 140px);
+  line-height: .9;
+  letter-spacing: -.075em;
+  margin: 30px 0;
+  font-weight: 500;
+}
+h2 {
+  font-size: clamp(30px, 5vw, 66px);
+  letter-spacing: -.05em;
+  font-weight: 500;
+  margin: 20px 0;
+}
+p {
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 780px;
+}
+.hero { padding: 55px 0 25px; }
+.section {
+  padding: 70px 0;
+  border-bottom: 1px solid var(--line);
+}
+.lab {
+  border: 1px solid var(--line);
+  background: #0c0a12;
+}
+.labhead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px;
+  flex-wrap: wrap;
+  font: 11px monospace;
+  color: var(--muted);
+}
+canvas {
+  width: 100%;
+  height: clamp(300px, 47vw, 590px);
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+canvas:active { cursor: grabbing; }
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  border-top: 1px solid var(--line);
+}
+label {
+  display: block;
+  font: 11px monospace;
+  color: var(--muted);
+}
+output { color: var(--accent); }
+input[type=range] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+button {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid #625374;
+  padding: 10px 14px;
+  cursor: pointer;
+  font: 12px monospace;
+}
+button:hover { background: #302242; }
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.note {
+  font-size: 12px;
+  padding: 0 20px 16px;
+  margin: 0;
+}
+details {
+  padding: 18px;
+  border-top: 1px solid var(--line);
+}
+summary { cursor: pointer; color: var(--accent); }
+.plot {
+  height: 320px;
+  background: #15101d;
+  border: 1px solid var(--line);
+  cursor: crosshair;
+}
+.readout {
+  font-family: monospace;
+  color: var(--accent);
+  padding: 20px 0;
+  line-height: 1.8;
+}
+.equation {
+  font-family: Georgia, serif;
+  font-size: clamp(22px, 4vw, 38px);
+  color: var(--ink);
+}
+.tablewrap { overflow: auto; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: monospace;
+}
+td, th {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+footer {
+  font: 12px monospace;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media(max-width: 600px) {
+  nav div { font-size: 10px; gap: 10px; }
+  .hero { padding-top: 30px; }
+  .section { padding: 40px 0; }
+}
+</style>
+</head>
 
+<body>
+
+<nav>
+  <a class="logo" href="index.html">AE<span class="accent">.</span></a>
+  <div>
+    <a href="index.html">HOME</a>
+    <a href="#lab">RIBBON</a>
+    <a href="#zeroslab">ZEROS</a>
+    <a href="#method">METHOD</a>
+  </div>
+</nav>
+
+<main>
+
+<header class="hero">
+  <div class="eyebrow">
+    Research laboratory / 001 · Computational number theory
+  </div>
+  <h1>The Riemann<br><span class="accent">Hypothesis.</span></h1>
+  <p>
+    An interactive numerical exploration of the zeta function
+    and its nontrivial zeros. An open mathematical problem,
+    not a claimed proof.
+  </p>
+</header>
+
+<section class="section">
+  <div class="eyebrow">01 / The question</div>
+  <h2>Where do the zeros live?</h2>
+  <p>
+    For real part greater than one, the zeta function is
+    defined by the convergent series below. Analytic
+    continuation extends it to the complex plane except
+    for a pole at s = 1.
+  </p>
+  <p class="equation">
+    ζ(s) = Σ n<sup>−s</sup>, n = 1, 2, …
+  </p>
+  <p>
+    The nontrivial zeros lie in the critical strip
+    0 &lt; Re(s) &lt; 1. The Riemann Hypothesis asserts
+    that all of them lie on Re(s) = ½.
+  </p>
+  <p>
+    The connection to primes comes through the Euler product
+    and explicit formulas relating zeros to prime counting.
+  </p>
+</section>
+
+<section id="lab" class="lab">
+
+  <div class="labhead">
+    <span class="accent">02 / THE RIEMANN RIBBON</span>
+    <span>ζ(σ + it) / INTERACTIVE NUMERICAL EXPERIMENT</span>
+  </div>
+
+  <canvas id="ribbon"
+    aria-label="Three-dimensional numerical visualization of the Riemann zeta function">
+  </canvas>
+
+  <div class="controls">
+
+    <label>
+      Half-width around σ = 0.5
+      <output id="wo">0.20</output>
+      <input id="width" type="range"
+        min="0.02" max="0.45" step="0.01" value="0.2">
+    </label>
+
+    <label>
+      Maximum t
+      <output id="to">40</output>
+      <input id="height" type="range"
+        min="16" max="60" step="1" value="40">
+    </label>
+
+    <label>
+      Zoom
+      <output id="zo">1.0</output>
+      <input id="zoom" type="range"
+        min="0.5" max="2" step="0.1" value="1">
+    </label>
+
+    <div>
+      <button id="motion">Pause rotation</button>
+      <button id="reset">Reset view</button>
+      <label style="margin-top:10px">
+        <input id="zeros" type="checkbox" checked>
+        Show known zeros
+      </label>
+    </div>
+
+  </div>
+
+  <p class="note">
+    Drag to rotate · Lavender: critical line σ = ½ ·
+    Ivory markers: selected known nontrivial zeros
+  </p>
+
+  <details>
+    <summary>Mathematics & numerical method</summary>
+    <p>
+      The surface is parameterized by
+      (Re ζ(σ+it), Im ζ(σ+it), t), with independent
+      display scaling on the vertical axis.
+    </p>
+    <p>
+      The zeta function is evaluated using the Euler-transformed
+      Dirichlet eta series, ζ(s) = η(s)/(1−2^(1−s)),
+      with 100 transformed terms.
+    </p>
+    <p>
+      This is a floating-point visualization, not a certified
+      computation or proof. Markers use known approximate
+      zero ordinates rather than newly discovered roots.
+    </p>
+  </details>
+
+</section>
+
+<section id="zeroslab" class="section">
+
+  <div class="eyebrow">03 / Critical-line explorer</div>
+  <h2>Approaching zero.</h2>
+
+  <p>
+    Move along the critical line and inspect the magnitude
+    of ζ(½ + it). The dips indicate nearby zeros, but
+    cannot establish that every nontrivial zero lies on
+    the critical line.
+  </p>
+
+  <canvas id="magnitude" class="plot"
+    aria-label="Magnitude of zeta along the critical line">
+  </canvas>
+
+  <label for="probe" style="margin-top:20px">
+    Imaginary coordinate t
+    <output id="probeval">14.135</output>
+  </label>
+
+  <input id="probe" type="range"
+    min="2" max="40" step="0.001" value="14.135">
+
+  <div class="readout" id="result" aria-live="polite"></div>
+
+  <h3>Reference zeros and numerical residuals</h3>
+
+  <p>
+    Select a known zero to evaluate the function at its
+    approximate ordinate. Residuals reflect numerical error
+    and rounding of the reference ordinate.
+  </p>
+
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>t (reference)</th>
+          <th>|ζ(½ + it)|</th>
+          <th>Inspect</th>
+        </tr>
+      </thead>
+      <tbody id="rootrows"></tbody>
+    </table>
+  </div>
+
+</section>
+
+<section id="method" class="section">
+
+  <div class="eyebrow">04 / Reproducibility</div>
+  <h2>Method & limitations.</h2>
+
+  <p>
+    Both experiments use the Euler-transformed Dirichlet
+    eta series with 100 terms and double-precision
+    arithmetic. The ribbon uses independent scaling
+    of t for display.
+  </p>
+
+  <p>
+    The magnitude plot samples the interval [2, 40]
+    and may miss features between samples. Neither
+    experiment certifies roots or excludes zeros away
+    from the critical line.
+  </p>
+
+  <p>
+    Next research milestone: independently compare numerical
+    evaluations against a high-precision reference, then
+    review published advances in zero-density estimates.
+    No new mathematical results are claimed here.
+  </p>
+
+  <p>
+    <a class="accent"
+      href="https://www.claymath.org/millennium/riemann-hypothesis/">
+      Clay Mathematics Institute — Problem statement ↗
+    </a>
+  </p>
+
+  <p>
+    <a class="accent" href="https://dlmf.nist.gov/25">
+      NIST Digital Library of Mathematical Functions ↗
+    </a>
+  </p>
+
+  <p>
+    <a class="accent"
+      href="https://github.com/aelkadi14/aelkadi14.github.io">
+      Source code ↗
+    </a>
+  </p>
+
+</section>
+
+</main>
+
+<footer>
+  <span>ADAM EL-KADI / 2026</span>
+  <a href="index.html">RETURN HOME ↗</a>
+</footer>
+
+<script>
+
+const $ = id => document.getElementById(id);
+const c = $("ribbon");
+const ctx = c.getContext("2d");
+const N = 100;
+
+const logs = Array.from(
+  {length: N}, (_, i) => Math.log(i + 1)
+);
+
+// Euler-transformed Dirichlet eta series
+function zeta(s, t) {
+  let a = [], b = [];
+
+  for (let j = 0; j < N; j++) {
+    let m = Math.exp(-s * logs[j]);
+    a[j] = m * Math.cos(t * logs[j]);
+    b[j] = -m * Math.sin(t * logs[j]);
+  }
+
+  let r = 0, i = 0, w = .5;
+
+  for (let k = 0; k < N; k++) {
+    r += w * a[0];
+    i += w * b[0];
+
+    for (let j = 0; j < N-k-1; j++) {
+      a[j] -= a[j+1];
+      b[j] -= b[j+1];
+    }
+
+    w *= .5;
+  }
+
+  let m = Math.pow(2, 1-s);
+  let u = 1-m*Math.cos(t*Math.LN2);
+  let v = m*Math.sin(t*Math.LN2);
+  let d = u*u+v*v;
+
+  return [(r*u+i*v)/d, (i*u-r*v)/d];
+}
+
+const roots = [
+  14.1347251417347,
+  21.0220396387716,
+  25.0108575801457,
+  30.4248761258595,
+  32.9350615877392,
+  37.5861781588257,
+  40.918719,
+  43.327073,
+  48.005151,
+  49.773832,
+  52.970321,
+  56.446248,
+  59.347044
+];
+
+let mesh = [];
+let maxT = 40;
+let yaw = .65;
+let pitch = .3;
+let drag = null;
+
+let spin = !matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+function rebuild() {
+  let width = +$("width").value;
+  maxT = +$("height").value;
+
+  $("wo").value = width.toFixed(2);
+  $("to").value = maxT;
+
+  mesh = Array.from({length:17}, (_,j) =>
+    Array.from({length:301}, (_,k) => {
+      let t = 2+(maxT-2)*k/300;
+      let [x,y] = zeta(.5+width*(j-8)/8,t);
+      return [x,y,(t-(maxT+2)/2)*.19];
+    })
+  );
+}
+
+rebuild();
+
+let pending;
+
+for (const id of ["width","height"]) {
+  $(id).addEventListener("input", () => {
+    clearTimeout(pending);
+    pending = setTimeout(rebuild,80);
+  });
+}
+
+$("zoom").oninput = () => {
+  $("zo").value = (+$("zoom").value).toFixed(1);
+};
+
+function updateMotion() {
+  $("motion").textContent =
+    spin ? "Pause rotation" : "Resume rotation";
+}
+
+updateMotion();
+
+$("motion").onclick = () => {
+  spin = !spin;
+  updateMotion();
+};
+
+$("reset").onclick = () => {
+  yaw = .65;
+  pitch = .3;
+  $("zoom").value = 1;
+  $("zo").value = "1.0";
+};
+
+c.onpointerdown = e => {
+  drag = [e.clientX,e.clientY];
+  c.setPointerCapture(e.pointerId);
+};
+
+c.onpointermove = e => {
+  if (!drag) return;
+
+  yaw += (e.clientX-drag[0])*.009;
+
+  pitch = Math.max(-1.5,Math.min(1.5,
+    pitch+(e.clientY-drag[1])*.009));
+
+  drag = [e.clientX,e.clientY];
+};
+
+c.onpointerup = c.onpointercancel = () => {
+  drag = null;
+};
+
+let last = 0;
+
+function draw(time) {
+  let w = c.clientWidth;
+  let h = c.clientHeight;
+  let dpr = Math.min(devicePixelRatio || 1,2);
+
+  if (c.width !== Math.round(w*dpr) ||
+      c.height !== Math.round(h*dpr)) {
+    c.width = Math.round(w*dpr);
+    c.height = Math.round(h*dpr);
+  }
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+
+  if (spin && !drag) {
+    yaw += Math.min(40,time-last)*.00015;
+  }
+
+  last = time;
+
+  let scale = Math.min(w/11,h/8)*+$("zoom").value;
+
+  function project(a) {
+    let [x,y,z] = a;
+    let X = x*Math.cos(yaw)+z*Math.sin(yaw);
+    let Z = -x*Math.sin(yaw)+z*Math.cos(yaw);
+    let Y = y*Math.cos(pitch)-Z*Math.sin(pitch);
+
+    return [w/2+X*scale,h/2-Y*scale];
+  }
+
+  function line(points,color,width) {
+    ctx.beginPath();
+
+    points.forEach((a,j) => {
+      let [x,y] = project(a);
+      j ? ctx.lineTo(x,y) : ctx.moveTo(x,y);
+    });
+
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = "#211a2e";
+
+  for (let x=0;x<=w;x+=40) {
+    ctx.fillRect(x,0,1,h);
+  }
+
+  for (let y=0;y<=h;y+=40) {
+    ctx.fillRect(0,y,w,1);
+  }
+
+  line([
+    [0,0,-(maxT-2)*.095],
+    [0,0,(maxT-2)*.095]
+  ],"#746984",1);
+
+  mesh.forEach((row,j) => {
+    line(
+      row,
+      j===8 ? "#d9c2ff" : "rgba(167,112,255,.42)",
+      j===8 ? 2 : .8
+    );
+  });
+
+  for (let k=0;k<301;k+=10) {
+    line(
+      mesh.map(row=>row[k]),
+      "rgba(192,151,255,.28)",.7
+    );
+  }
+
+  if ($("zeros").checked) {
+    for (const t of roots.filter(t=>t<=maxT)) {
+      let [x,y] = project([
+        0,0,(t-(maxT+2)/2)*.19
+      ]);
+
+      ctx.beginPath();
+      ctx.arc(x,y,3.5,0,Math.PI*2);
+      ctx.fillStyle = "#f5efff";
+      ctx.fill();
+
+      ctx.font = "10px monospace";
+      ctx.fillText(t.toFixed(2),x+7,y-6);
+    }
+  }
+
+  requestAnimationFrame(draw);
+}
+
+requestAnimationFrame(draw);
+
+// Critical-line magnitude explorer
+
+const probe = $("probe");
+const plot = $("magnitude");
+const pc = plot.getContext("2d");
+
+const samples = Array.from(
+  {length:761},
+  (_,i)=>Math.hypot(...zeta(.5,2+i*.05))
+);
+
+const ymax = Math.max(...samples)*1.08;
+
+function renderProbe(exactT) {
+
+  let t = typeof exactT === "number"
+    ? exactT : +probe.value;
+
+  let [r,i] = zeta(.5,t);
+
+  $("probeval").textContent = t.toFixed(6);
+
+  $("result").textContent =
+    `Re ζ = ${r.toFixed(8)} | ` +
+    `Im ζ = ${i.toFixed(8)} | ` +
+    `|ζ| = ${Math.hypot(r,i).toExponential(5)}`;
+
+  let w = plot.clientWidth;
+  let h = plot.clientHeight;
+  let d = Math.min(devicePixelRatio||1,2);
+
+  plot.width = w*d;
+  plot.height = h*d;
+  pc.scale(d,d);
+
+  let X = t=>42+(t-2)/38*(w-60);
+  let Y = v=>h-35-v/ymax*(h-55);
+
+  pc.font = "11px monospace";
+  pc.fillStyle = "#aaa4b5";
+  pc.strokeStyle = "#383141";
+
+  for (let k=0;k<=4;k++) {
+    let v = ymax*k/4;
+
+    pc.beginPath();
+    pc.moveTo(42,Y(v));
+    pc.lineTo(w-18,Y(v));
+    pc.stroke();
+    pc.fillText(v.toFixed(1),5,Y(v)+4);
+  }
+
+  for (let v of [2,10,20,30,40]) {
+    pc.fillText(v,X(v)-8,h-12);
+  }
+
+  pc.beginPath();
+
+  samples.forEach((v,j)=>{
+    j ? pc.lineTo(X(2+j*.05),Y(v))
+      : pc.moveTo(X(2),Y(v));
+  });
+
+  pc.strokeStyle = "#b794ff";
+  pc.lineWidth = 2;
+  pc.stroke();
+
+  pc.beginPath();
+  pc.moveTo(X(t),15);
+  pc.lineTo(X(t),h-35);
+  pc.strokeStyle = "#f3f0fa";
+  pc.stroke();
+
+  pc.beginPath();
+  pc.arc(X(t),Y(Math.hypot(r,i)),4,0,Math.PI*2);
+  pc.fillStyle = "#f3f0fa";
+  pc.fill();
+}
+
+probe.oninput = ()=>renderProbe();
+
+plot.addEventListener("pointerdown",e=>{
+  let b = plot.getBoundingClientRect();
+
+  probe.value = Math.max(2,Math.min(40,
+    2+38*(e.clientX-b.left-42)/(b.width-60)
+  ));
+
+  renderProbe();
+});
+
+window.addEventListener("resize",()=>renderProbe());
+
+for (let t of roots.filter(t=>t<=40)) {
+  let tr = document.createElement("tr");
+
+  tr.innerHTML =
+    `<td>${t.toFixed(12)}</td>` +
+    `<td>${Math.hypot(...zeta(.5,t)).toExponential(3)}</td>` +
+    `<td><button>Inspect</button></td>`;
+
+  tr.querySelector("button").onclick = ()=>{
+    probe.value = t;
+    renderProbe(t);
+    plot.scrollIntoView({
+      block:"center",
+      behavior:"smooth"
+    });
+  };
+
+  $("rootrows").append(tr);
+}
+
+renderProbe();
+
+</script>
+</body>
+</html>
