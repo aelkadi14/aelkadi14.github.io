@@ -1,0 +1,277 @@
+---
+title: "Project Code"
+author: "Stefan Lechmanik"
+date: "2024-11-13"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+```{r}
+library(ggplot2) # Load ggplot2
+library(ggdark) # Load ggdark
+library(baseballr) # Load baseballr package
+library(tidyr) # For gather function
+library(ggnewscale) # For multiple color scales
+library(ggrepel) # Load ggrepel
+library(Gini) # load Gini
+library(dplyr)
+```
+
+```{r}
+load("2024_stat_cast_data.rda")
+```
+
+Break Chart Broken down by batter handedness
+```{r}
+player <- "Buehler, Walker"
+team <- "LAD"
+stand <- "L"
+# Extract player data
+plot_db <- pitchers[which(pitchers$player_name == player & pitchers$stand== stand),]
+# Drop rows with missing values
+plot_db <- plot_db[which(!is.na(plot_db$pfx_x) & !is.na(plot_db$pfx_z)),]
+
+# Convert movement to inches
+plot_db$pfx_x_in_pv <- - 12 * plot_db$pfx_x
+plot_db$pfx_z_in <- 12 * plot_db$pfx_z
+
+# Plot data
+ggplot(plot_db, # Set data
+       aes(x = pfx_x_in_pv, # Set x as horizontal break
+           y = pfx_z_in,  # Set y as vertical break
+           color = pitch_name)) +  # Set color as pitch name
+  geom_vline(xintercept = 0) + # Add vertical line at 0
+  geom_hline(yintercept = 0) + # Add horizontal line at 0
+  geom_point(size = 1.5, alpha = 0.23) + # Add points
+  # Scale axes and add " to end of labels to denote inches
+  scale_x_continuous(limits = c(-25,25),
+                              breaks = seq(-20,20, 5),
+                              labels = scales::number_format(suffix = "\"")) +
+  scale_y_continuous(limits = c(-25,25),
+                              breaks = seq(-20,20, 5),
+                              labels = scales::number_format(suffix = "\"")) +
+  coord_equal() +
+  labs(title = paste(player, "Pitch Movement"), # Set labels
+                subtitle = "2024 MLB Season | Pitcher's POV",
+                x = "Horizontal Break",
+                y = "Induced Vertical Break",
+                color = "Pitch Name") 
+```
+```{r}
+player <- "Buehler, Walker"
+team <- "LAD"
+stand <- "R"
+# Extract player data
+plot_db <- pitchers[which(pitchers$player_name == player & pitchers$stand== stand),]
+# Drop rows with missing values
+plot_db <- plot_db[which(!is.na(plot_db$pfx_x) & !is.na(plot_db$pfx_z)),]
+
+# Convert movement to inches
+plot_db$pfx_x_in_pv <- - 12 * plot_db$pfx_x
+plot_db$pfx_z_in <- 12 * plot_db$pfx_z
+
+# Plot data
+ggplot(plot_db, # Set data
+       aes(x = pfx_x_in_pv, # Set x as horizontal break
+           y = pfx_z_in,  # Set y as vertical break
+           color = pitch_name)) +  # Set color as pitch name
+  geom_vline(xintercept = 0) + # Add vertical line at 0
+  geom_hline(yintercept = 0) + # Add horizontal line at 0
+  geom_point(size = 1.5, alpha = 0.23) + # Add points
+  # Scale axes and add " to end of labels to denote inches
+  scale_x_continuous(limits = c(-25,25),
+                              breaks = seq(-20,20, 5),
+                              labels = scales::number_format(suffix = "\"")) +
+  scale_y_continuous(limits = c(-25,25),
+                              breaks = seq(-20,20, 5),
+                              labels = scales::number_format(suffix = "\"")) +
+  coord_equal() +
+  labs(title = paste(player, "Pitch Movement"), # Set labels
+                subtitle = "2024 MLB Season | Pitcher's POV",
+                x = "Horizontal Break",
+                y = "Induced Vertical Break",
+                color = "Pitch Name") 
+```
+Location Maps
+
+```{r}
+strike_zone <- data.frame(
+  xmin = -0.75,
+  xmax = 0.75,
+  ymin = 1.5,
+  ymax = 3
+)
+
+plot_db$plate_x_in_pv <- - 12 * plot_db$plate_x
+plot_db$plate_z_in <- 12 * plot_db$plate_z
+```
+
+
+
+```{r}
+stand <- "L"
+
+# Extract player data
+plot_db <- pitchers[which(pitchers$player_name == player & pitchers$stand== stand),]
+# Drop rows with missing values
+plot_db <- plot_db[which(!is.na(plot_db$plate_x) & !is.na(plot_db$plate_z)),]
+
+plot_db$plate_x <- -plot_db$plate_x  # switch to pitcher perspective
+
+
+ggplot(data=plot_db, aes(x = plate_x, y = plate_z)) +
+  geom_bin2d(bins = 30, aes(fill = ..count..)) +
+  scale_fill_gradient(low = "blue", high = "red", name = "Count") +
+  labs(title = paste(player,"Pitch Location Heat Map vs LHH- Pitcher Perspective"),
+       x = "Horizontal Location (feet)",
+       y = "Vertical Location (feet)") +
+  theme_minimal() +
+  coord_fixed()+
+  facet_wrap(~ pitch_type)+
+   geom_rect(aes(xmin = -0.75, xmax = 0.75, ymin = 1.5, ymax = 3),
+            fill = NA, color = "black", size = 1.5)+
+   theme(panel.spacing = unit(2, "lines"),  
+        strip.text = element_text(size = 14)) 
+```
+
+```{r}
+stand <- "R"
+# Extract player data
+plot_db <- pitchers[which(pitchers$player_name == player & pitchers$stand== stand),]
+# Drop rows with missing values
+plot_db <- plot_db[which(!is.na(plot_db$plate_x) & !is.na(plot_db$plate_z)),]
+
+plot_db$plate_x <- -plot_db$plate_x  # switch to pitcher perspective
+
+
+ggplot(data=plot_db, aes(x = plate_x, y = plate_z)) +
+  geom_bin2d(bins = 30, aes(fill = ..count..)) +
+  scale_fill_gradient(low = "blue", high = "red", name = "Count") +
+  labs(title = paste(player,"Pitch Location Heat Map vs RHH- Pitcher Perspective"),
+       x = "Horizontal Location (feet)",
+       y = "Vertical Location (feet)") +
+  theme_minimal() +
+  coord_fixed()+
+  facet_wrap(~ pitch_type)+
+   geom_rect(aes(xmin = -0.75, xmax = 0.75, ymin = 1.5, ymax = 3),
+            fill = NA, color = "black", size = 1.5)+
+   theme(panel.spacing = unit(2, "lines"),  
+        strip.text = element_text(size = 14)) 
+```
+
+```{r}
+stand <- "R"
+# Extract player data
+plot_db <- pitchers[which(pitchers$player_name == player & pitchers$stand== stand),]
+# Drop rows with missing values
+plot_db <- plot_db[which(!is.na(plot_db$plate_x) & !is.na(plot_db$plate_z)),]
+
+plot_db$plate_x <- -plot_db$plate_x  # switch to pitcher perspective
+plot_db_whiff <- plot_db %>%
+  filter(description == "swinging_strike" | description == "swinging_strike_blocked")
+
+ggplot(data=plot_db_whiff, aes(x = plate_x, y = plate_z)) +
+  geom_point(aes(color = pitch_type), alpha = 0.5, size = 1) +
+  labs(title = paste(player,"Whiff Location Heat Map vs RHH- Pitcher Perspective"),
+       x = "Horizontal Location (feet)",
+       y = "Vertical Location (feet)") +
+  theme_minimal() +
+  coord_fixed()+
+  facet_wrap(~ pitch_type)+
+   geom_rect(aes(xmin = -0.75, xmax = 0.75, ymin = 1.5, ymax = 3),
+            fill = NA, color = "black", size = 1.5)+
+   theme(panel.spacing = unit(2, "lines"),  
+        strip.text = element_text(size = 14)) 
+```
+
+```{r}
+stand <- "L"
+# Extract player data
+plot_db <- pitchers[which(pitchers$player_name == player & pitchers$stand== stand),]
+# Drop rows with missing values
+plot_db <- plot_db[which(!is.na(plot_db$plate_x) & !is.na(plot_db$plate_z)),]
+
+plot_db$plate_x <- -plot_db$plate_x  # switch to pitcher perspective
+plot_db_whiff <- plot_db %>%
+  filter(description == "swinging_strike" | description == "swinging_strike_blocked")
+
+ggplot(data=plot_db_whiff, aes(x = plate_x, y = plate_z)) +
+  geom_point(aes(color = pitch_type), alpha = 0.5, size = 1) +
+  labs(title = paste(player,"Whiff Location Heat Map vs LHH- Pitcher Perspective"),
+       x = "Horizontal Location (feet)",
+       y = "Vertical Location (feet)") +
+  theme_minimal() +
+  coord_fixed()+
+  facet_wrap(~ pitch_type)+
+   geom_rect(aes(xmin = -0.75, xmax = 0.75, ymin = 1.5, ymax = 3),
+            fill = NA, color = "black", size = 1.5)+
+   theme(panel.spacing = unit(2, "lines"),  
+        strip.text = element_text(size = 14)) 
+```
+Chases
+
+```{r}
+stand <- "L"
+# Extract player data
+plot_db <- pitchers[which(pitchers$player_name == player & pitchers$stand== stand),]
+# Drop rows with missing values
+plot_db <- plot_db[which(!is.na(plot_db$plate_x) & !is.na(plot_db$plate_z)),]
+
+plot_db$plate_x <- -plot_db$plate_x  # switch to pitcher perspective
+plot_db_chase <- plot_db %>%
+  filter(description == "swinging_strike" | description == "swinging_strike_blocked"| description == "foul"| description == "hit_into_play")
+
+plot_db_chase <- plot_db_chase %>%
+  filter(plate_x < -0.75 | plate_x > 0.75 | plate_z < 1.5 | plate_z > 3)
+
+ggplot(data=plot_db_chase, aes(x = plate_x, y = plate_z)) +
+  geom_point(aes(color = pitch_type), alpha = 0.5, size = 1) +
+  labs(title = paste(player,"Chase Location Heat Map vs LHH- Pitcher Perspective"),
+       x = "Horizontal Location (feet)",
+       y = "Vertical Location (feet)") +
+  theme_minimal() +
+  coord_fixed()+
+  facet_wrap(~ pitch_type)+
+   geom_rect(aes(xmin = -0.75, xmax = 0.75, ymin = 1.5, ymax = 3),
+            fill = NA, color = "black", size = 1.5)+
+   theme(panel.spacing = unit(2, "lines"),  
+        strip.text = element_text(size = 14)) 
+```
+
+```{r}
+stand <- "R"
+# Extract player data
+plot_db <- pitchers[which(pitchers$player_name == player & pitchers$stand== stand),]
+# Drop rows with missing values
+plot_db <- plot_db[which(!is.na(plot_db$plate_x) & !is.na(plot_db$plate_z)),]
+
+plot_db$plate_x <- -plot_db$plate_x  # switch to pitcher perspective
+plot_db_chase <- plot_db %>%
+  filter(description == "swinging_strike" | description == "swinging_strike_blocked"| description == "foul"| description == "hit_into_play")
+
+plot_db_chase <- plot_db_chase %>%
+  filter(plate_x < -0.75 | plate_x > 0.75 | plate_z < 1.5 | plate_z > 3)
+
+ggplot(data=plot_db_chase, aes(x = plate_x, y = plate_z)) +
+  geom_point(aes(color = pitch_type), alpha = 0.5, size = 1) +
+  labs(title = paste(player,"Chase Location Heat Map vs RHH- Pitcher Perspective"),
+       x = "Horizontal Location (feet)",
+       y = "Vertical Location (feet)") +
+  theme_minimal() +
+  coord_fixed()+
+  facet_wrap(~ pitch_type)+
+   geom_rect(aes(xmin = -0.75, xmax = 0.75, ymin = 1.5, ymax = 3),
+            fill = NA, color = "black", size = 1.5)+
+   theme(panel.spacing = unit(2, "lines"),  
+        strip.text = element_text(size = 14)) 
+```
+Damage
+
+```{r}
+
+```
+
