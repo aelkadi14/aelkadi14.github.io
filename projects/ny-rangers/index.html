@@ -1,2 +1,443 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>New York Rangers Analysis | Adam El-Kadi</title><style>
-:root{color-scheme:dark;--bg:#100e15;--panel:#17131e;--ink:#f2eef8;--muted:#aaa4b5;--accent:#b794ff;--line:#383141}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}nav,main,footer{max-width:1400px;margin:auto;padding:24px 5vw}nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}nav div{display:flex;gap:18px;font-size:12px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.logo{font-size:28px;font-weight:bold;color:var(--ink)}.eyebrow,.caption{font:12px monospace;line-height:1.6;color:var(--accent);letter-spacing:1px}.caption{color:var(--muted);letter-spacing:0}header{padding:65px 0 40px}h1{font-size:clamp(44px,7vw,94px);line-height:1;letter-spacing:-.06em;font-weight:500;margin:24px 0}h1 span,.stat{color:var(--accent)}h2{font-size:clamp(28px,4vw,46px);letter-spacing:-.04em;font-weight:500}h3{font-weight:500}p{color:var(--muted);line-height:1.8;max-width:900px}section{padding:40px 0;border-top:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}.panel,figure{background:var(--panel);border:1px solid var(--line);padding:24px;margin:0}.stat{font-size:clamp(32px,5vw,58px);letter-spacing:-.05em;margin:12px 0}.tags{display:flex;gap:8px;flex-wrap:wrap}.tags span{border:1px solid var(--line);padding:8px 12px;font:11px monospace;color:var(--muted)}figure{margin:16px 0}figure img{width:100%;height:auto;display:block;background:white}figcaption{margin-top:15px;color:var(--muted);line-height:1.6}.resource{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line)}@media(max-width:600px){nav div{gap:10px;font-size:10px}header{padding-top:35px}figure{padding:10px}} .track{background:#292331;height:18px}.bar{background:var(--accent);height:100%}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:12px;border-bottom:1px solid var(--line)}td{color:var(--muted)}</style></head><body><nav><a class="logo" href="../../index.html">AE.</a><div><a href="../../index.html">HOME</a><a href="../../work.html">WORK</a><a href="../../riemann.html">LAB</a></div></nav><main><header><a href="../../work.html">← ALL PROJECTS</a><p class="eyebrow">10 / EXPLORATORY ANALYTICS / 2024</p><h1>New York Rangers<br><span>analysis.</span></h1><p>Exploring shot attempts, scoring and physical play through historical five-on-five hockey data.</p><p class="caption">ADAM EL-KADI / INDIVIDUAL ACADEMIC PROJECT</p><div class="tags"><span>R</span><span>dplyr</span><span>ggplot2</span><span>Exploratory Analysis</span></div></header><section><div class="grid"><div class="panel"><div class="eyebrow">Historical coverage</div><div class="stat">2008+</div><p>Seasons dating back to 2008, as described in the original report.</p></div><div class="panel"><div class="eyebrow">Game situation</div><div class="stat">5-on-5</div><p>Filtered game-level observations.</p></div><div class="panel"><div class="eyebrow">Research questions</div><div class="stat">3</div><p>Scoring, penalties and season comparisons.</p></div></div></section><section><div class="eyebrow">01 / Shot attempts</div><h2>Does volume translate into goals?</h2><p>Constructed total shot attempts from blocked attempts, saved shots, missed shots and goals. A scatterplot with a generalized additive smoother explores the relationship with scoring.</p><figure><img src="figure-1.png" alt="Shot attempts versus goals scatterplot"><figcaption>Original R visualization. The report describes a weak apparent relationship; no formal correlation estimate is supplied.</figcaption></figure></section><section><div class="eyebrow">02 / Physical play</div><h2>Hits and penalty minutes.</h2><p>Grouped observations by hit count and calculated average penalty minutes. The original report describes relatively consistent averages across hit counts of 10–40.</p><figure><img src="figure-2.png" alt="Average penalty minutes by hits"><figcaption>Original grouped bar chart; group sizes are not shown.</figcaption></figure></section><section><div class="eyebrow">03 / Season comparison</div><h2>2022–23 versus 2023–24.</h2><p>Faceted boxplots compare shot attempt distributions conditional on goals scored. The original analysis excludes games with six or more five-on-five goals.</p><figure><img src="figure-3.png" alt="Season comparison boxplots"><figcaption>Original comparison, with year 1 representing 2022–23 and year 2 representing dates after April 13, 2023.</figcaption></figure></section><section><div class="eyebrow">04 / Limitations</div><h2>Exploration, not causal inference.</h2><p>The plots do not establish statistical independence or causality. Shot attempts include blocked and missed attempts, and the season boxplots do not directly estimate goals per attempt. The source dataset NYR.csv is not included in the original archive, so the analysis has not been rerun. Future work could incorporate shot quality, group sample sizes and formal uncertainty estimates.</p></section><section><div class="eyebrow">05 / Original materials</div><h2>Explore the work.</h2><a class="resource" href="analysis.html">Rendered R analysis <span>↗</span></a><a class="resource" href="report.pdf">Original written report <span>↗</span></a><a class="resource" href="analysis.R">R source code <span>↗</span></a></section></main><footer><p>Adam El-Kadi / Selected Work</p></footer></body></html>
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>New York Rangers Analysis | Adam El-Kadi</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #100e15;
+      --panel: #17131e;
+      --ink: #f2eef8;
+      --muted: #aaa4b5;
+      --accent: #b794ff;
+      --line: #383141;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    nav, main, footer {
+      max-width: 1400px;
+      margin: auto;
+      padding: 24px 5vw;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav div {
+      display: flex;
+      gap: 18px;
+      font-size: 12px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--ink);
+    }
+
+    .eyebrow, .caption {
+      font: 12px monospace;
+      line-height: 1.6;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    .caption {
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+
+    header {
+      padding: 65px 0 40px;
+    }
+
+    h1 {
+      font-size: clamp(44px, 7vw, 94px);
+      line-height: 1;
+      letter-spacing: -.06em;
+      font-weight: 500;
+      margin: 24px 0;
+    }
+
+    h1 span, .stat {
+      color: var(--accent);
+    }
+
+    h2 {
+      font-size: clamp(28px, 4vw, 46px);
+      letter-spacing: -.04em;
+      font-weight: 500;
+    }
+
+    h3 {
+      font-weight: 500;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 900px;
+    }
+
+    section {
+      padding: 40px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 240px), 1fr)
+      );
+      gap: 16px;
+    }
+
+    .panel, figure {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 24px;
+      margin: 0;
+    }
+
+    .stat {
+      font-size: clamp(32px, 5vw, 58px);
+      letter-spacing: -.05em;
+      margin: 12px 0;
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tags span {
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      font: 11px monospace;
+      color: var(--muted);
+    }
+
+    figure {
+      margin: 16px 0;
+    }
+
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: white;
+    }
+
+    figcaption {
+      margin-top: 15px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .resource {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .resource:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .resource .caption {
+      flex-shrink: 0;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 600px) {
+      nav div {
+        gap: 10px;
+        font-size: 10px;
+      }
+
+      header {
+        padding-top: 35px;
+      }
+
+      figure {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<nav>
+  <a class="logo" href="../../index.html">
+    AE<span style="color:#b794ff">.</span>
+  </a>
+
+  <div>
+    <a href="../../index.html">HOME</a>
+    <a href="../../work.html">WORK</a>
+    <a href="../../riemann.html">LAB</a>
+    <a
+      href="https://github.com/aelkadi14"
+      target="_blank"
+      rel="noopener noreferrer"
+    >GITHUB ↗</a>
+  </div>
+</nav>
+
+<main>
+
+  <header>
+    <a class="caption" href="../../work.html">
+      ← ALL PROJECTS
+    </a>
+
+    <p class="eyebrow">12 / Exploratory Analytics / 2024</p>
+
+    <h1>
+      New York Rangers<br>
+      <span>analysis.</span>
+    </h1>
+
+    <p>
+      Exploring shot attempts, scoring and physical
+      play through historical five-on-five hockey data.
+    </p>
+
+    <p class="caption">
+      ADAM EL-KADI / INDIVIDUAL ACADEMIC PROJECT
+    </p>
+
+    <div class="tags">
+      <span>R</span>
+      <span>dplyr</span>
+      <span>ggplot2</span>
+      <span>Exploratory Analysis</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="grid">
+
+      <div class="panel">
+        <div class="eyebrow">Historical coverage</div>
+        <div class="stat">2008+</div>
+        <p>
+          Seasons dating back to 2008, as described
+          in the original report.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="eyebrow">Game situation</div>
+        <div class="stat">5-on-5</div>
+        <p>Filtered game-level observations.</p>
+      </div>
+
+      <div class="panel">
+        <div class="eyebrow">Research questions</div>
+        <div class="stat">3</div>
+        <p>Scoring, penalties and season comparisons.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">01 / Shot attempts</div>
+
+    <h2>Does volume translate into goals?</h2>
+
+    <p>
+      Constructed total shot attempts from blocked
+      attempts, saved shots, missed shots and goals.
+      A scatterplot with a generalized additive
+      smoother explores the relationship with scoring.
+    </p>
+
+    <figure>
+      <img
+        src="figure-1.png"
+        alt="Shot attempts versus goals scatterplot"
+        loading="lazy"
+      >
+
+      <figcaption>
+        Original R visualization. The report describes
+        a weak apparent relationship; no formal
+        correlation estimate is supplied.
+      </figcaption>
+    </figure>
+
+  </section>
+
+  <section>
+    <div class="eyebrow">02 / Physical play</div>
+
+    <h2>Hits and penalty minutes.</h2>
+
+    <p>
+      Grouped observations by hit count and calculated
+      average penalty minutes. The original report
+      describes relatively consistent averages across
+      hit counts of 10–40.
+    </p>
+
+    <figure>
+      <img
+        src="figure-2.png"
+        alt="Average penalty minutes by hits"
+        loading="lazy"
+      >
+
+      <figcaption>
+        Original grouped bar chart; group sizes
+        are not shown.
+      </figcaption>
+    </figure>
+
+  </section>
+
+  <section>
+    <div class="eyebrow">03 / Season comparison</div>
+
+    <h2>2022–23 versus 2023–24.</h2>
+
+    <p>
+      Faceted boxplots compare shot attempt
+      distributions conditional on goals scored.
+      The original analysis excludes games with
+      six or more five-on-five goals.
+    </p>
+
+    <figure>
+      <img
+        src="figure-3.png"
+        alt="Season comparison boxplots"
+        loading="lazy"
+      >
+
+      <figcaption>
+        Original comparison, with year 1 representing
+        2022–23 and year 2 representing dates after
+        April 13, 2023.
+      </figcaption>
+    </figure>
+
+  </section>
+
+  <section>
+    <div class="eyebrow">04 / Analytical limitations</div>
+
+    <h2>Exploration, not causal inference.</h2>
+
+    <p>
+      The plots do not establish statistical independence
+      or causality. Shot attempts include blocked and
+      missed attempts, and the season boxplots do not
+      directly estimate goals per attempt.
+    </p>
+
+    <p>
+      The source dataset NYR.csv is not included in the
+      original archive, so the analysis has not been rerun.
+    </p>
+
+    <p>
+      Future work could incorporate shot quality,
+      group sample sizes and formal uncertainty estimates.
+    </p>
+
+  </section>
+
+  <section>
+    <div class="eyebrow">05 / Research materials</div>
+
+    <h2>Explore the original work.</h2>
+
+    <a
+      class="resource"
+      href="analysis.html"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>Rendered R analysis</span>
+      <span class="caption">HTML ↗</span>
+    </a>
+
+    <a
+      class="resource"
+      href="report.pdf"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>Original written report</span>
+      <span class="caption">PDF ↗</span>
+    </a>
+
+    <a
+      class="resource"
+      href="https://github.com/aelkadi14/aelkadi14.github.io/blob/main/projects/ny-rangers/analysis.R"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>R source code</span>
+      <span class="caption">R ↗</span>
+    </a>
+
+  </section>
+
+</main>
+
+<footer>
+  <p class="caption">ADAM EL-KADI / SELECTED WORK</p>
+
+  <a href="../../work.html">
+    ← RETURN TO ALL PROJECTS
+  </a>
+</footer>
+
+</body>
+</html>
