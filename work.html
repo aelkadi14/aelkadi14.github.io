@@ -198,6 +198,8 @@ a:focus-visible, button:focus-visible {
   <div class="filters" aria-label="Filter projects">
     <button class="active" data-filter="all" aria-pressed="true">All work</button>
     <button data-filter="research" aria-pressed="false">Research</button>
+    <button data-filter="science" aria-pressed="false">Space & Science</button>
+    <button data-filter="publications" aria-pressed="false">Publications</button>
     <button data-filter="ml" aria-pressed="false">Machine Learning</button>
     <button data-filter="sports" aria-pressed="false">Sports Analytics</button>
     <button data-filter="business" aria-pressed="false">Business Analytics</button>
@@ -222,6 +224,24 @@ const projects = [
     description: "An interactive exploration of the Riemann zeta function, numerical convergence and Dirichlet polynomial behavior.",
     tags: ["Python", "JavaScript", "Numerical Methods"],
     url: "riemann.html"
+  },
+  {
+    title: "Black Hole Time Dilation",
+    category: "Astrophysics",
+    filters: ["research", "science"],
+    symbol: "◉",
+    description: "Explore gravitational clocks, tidal forces and stable orbits through an interactive relativistic model.",
+    tags: ["Python", "General Relativity", "Simulation"],
+    url: "projects/black-hole/index.html"
+  },
+  {
+    title: "The Quartic Equation",
+    category: "Academic Paper",
+    filters: ["research", "publications"],
+    symbol: "x⁴",
+    description: "An academic paper exploring algebraic solutions to fourth-degree polynomials through Cardano's formula and Descartes' method.",
+    tags: ["Pure Mathematics", "Algebra", "2023"],
+    url: "publications/QuarticEquation.pdf"
   },
   {
     title: "Chicago Bulls Consulting",
@@ -314,7 +334,7 @@ function render(filter = "all") {
     p => filter === "all" || p.filters.includes(filter)
   );
 
-  count.textContent = `${selected.length} PROJECTS`;
+ count.textContent = `${selected.length} ${selected.length === 1 ? "PROJECT" : "PROJECTS"}`;
 
   container.innerHTML = selected.map(p => `
     <article class="project">
@@ -332,7 +352,10 @@ function render(filter = "all") {
           ${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}
         </div>
         ${p.url
-          ? `<a class="project-link" href="${p.url}">Explore project ↗</a>`
+          ? `<a class="project-link" href="${p.url}"
+                ${p.url.endsWith(".pdf") ? 'target="_blank" rel="noopener noreferrer"' : ""}>
+                ${p.url.endsWith(".pdf") ? "Read paper (PDF) ↗" : "Explore project ↗"}
+              </a>`
           : `<span class="project-link pending">Publication pending</span>`
         }
       </div>
