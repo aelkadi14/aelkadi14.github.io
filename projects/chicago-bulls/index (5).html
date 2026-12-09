@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebuilding the Chicago Bulls | Adam El-Kadi</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #100e15;
+  --panel: #17131e;
+  --ink: #f2eef8;
+  --muted: #aaa4b5;
+  --accent: #b794ff;
+  --line: #383141;
+  --red: #e45c70;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+nav, main, footer {
+  max-width: 1400px;
+  margin: auto;
+  padding: 24px 5vw;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+nav div { display: flex; gap: 20px; font-size: 12px; }
+.logo { font-size: 28px; font-weight: bold; letter-spacing: -2px; }
+.accent { color: var(--accent); }
+.eyebrow {
+  font: 11px monospace;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.hero {
+  padding: 75px 0 45px;
+  position: relative;
+}
+h1 {
+  font-size: clamp(48px, 7.5vw, 100px);
+  line-height: .98;
+  letter-spacing: -.06em;
+  font-weight: 500;
+  margin: 25px 0;
+}
+h2 {
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  margin: 15px 0 25px;
+}
+h3 { font-size: 20px; font-weight: 500; }
+p { color: var(--muted); line-height: 1.8; }
+.hero p { max-width: 760px; font-size: 18px; }
+.byline { font: 12px monospace; color: var(--muted); }
+section {
+  padding: 50px 0;
+  border-top: 1px solid var(--line);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 16px;
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 26px;
+}
+.stat {
+  font-size: clamp(35px, 5vw, 60px);
+  letter-spacing: -.05em;
+  color: var(--accent);
+  margin: 12px 0;
+}
+.caption {
+  font: 11px monospace;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.chart { padding: 30px; }
+.bar-row { margin: 26px 0; }
+.bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.track { height: 22px; background: #292331; }
+.bar { height: 100%; transition: width .6s; }
+.axis {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font: 10px monospace;
+}
+.callout {
+  border-left: 3px solid var(--accent);
+  padding: 5px 25px;
+  margin-top: 30px;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 25px 0;
+}
+.tag {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font: 11px monospace;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+th, td {
+  padding: 16px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.6;
+}
+th { color: var(--accent); font-weight: normal; }
+td { color: var(--muted); }
+.table-wrap { overflow-x: auto; }
+.recommendation {
+  display: grid;
+  grid-template-columns: 65px 1fr;
+  gap: 20px;
+  padding: 25px 0;
+  border-bottom: 1px solid var(--line);
+}
+.rec-number {
+  color: var(--accent);
+  font: 32px monospace;
+}
+.recommendation h3 { margin-top: 0; }
+.resource {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+footer {
+  border-top: 1px solid var(--line);
+  font: 11px monospace;
+  color: var(--muted);
+  line-height: 1.8;
+}
+@media(max-width:600px) {
+  nav div { gap: 12px; font-size: 10px; }
+  .hero { padding-top: 40px; }
+  .recommendation { grid-template-columns: 40px 1fr; }
+  .chart { padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a class="logo" href="../../index.html">AE<span class="accent">.</span></a>
+  <div>
+    <a href="../../index.html">HOME</a>
+    <a class="accent" href="../../work.html">WORK</a>
+    <a href="../../riemann.html">LAB</a>
+    <a href="https://github.com/aelkadi14" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+  </div>
+</nav>
+
+<main>
+
+<header class="hero">
+  <a class="caption" href="../../work.html">← ALL PROJECTS</a>
+  <br><br>
+  <div class="eyebrow">04 / Sports Intelligence / 2024</div>
+
+  <h1>Rebuilding the<br><span class="accent">Chicago Bulls.</span></h1>
+
+  <p>
+    Championship benchmarking, roster efficiency and
+    data-driven strategic recommendations for an NBA
+    franchise seeking to regain competitive relevance.
+  </p>
+
+  <div class="byline">
+    ADAM EL-KADI / DECEMBER 2024 / COLLABORATIVE CASE STUDY
+  </div>
+
+  <div class="tags">
+    <span class="tag">Python</span>
+    <span class="tag">Pandas</span>
+    <span class="tag">Matplotlib</span>
+    <span class="tag">Seaborn</span>
+    <span class="tag">Sports Analytics</span>
+    <span class="tag">Strategic Consulting</span>
+  </div>
+</header>
+
+<section>
+  <div class="grid">
+    <div class="panel">
+      <div class="eyebrow">Data integration</div>
+      <div class="stat">4</div>
+      <div class="caption">Source datasets</div>
+    </div>
+
+    <div class="panel">
+      <div class="eyebrow">Analytical depth</div>
+      <div class="stat">26</div>
+      <div class="caption">Variables per advanced player dataset</div>
+    </div>
+
+    <div class="panel">
+      <div class="eyebrow">Championship gap</div>
+      <div class="stat">11.3</div>
+      <div class="caption">Percentage-point gap in three-point attempt rate</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">01 / Executive Summary</div>
+  <h2>The competitive challenge.</h2>
+
+  <p>
+    Following the 2023–24 NBA season, the Chicago Bulls
+    faced a fundamental strategic challenge: how could
+    the organization improve its competitive position
+    while managing existing roster and salary commitments?
+  </p>
+
+  <p>
+    This project benchmarked Chicago against the reigning
+    NBA champion Boston Celtics, examining differences
+    in team performance, offensive philosophy, defensive
+    production, roster composition and financial efficiency.
+  </p>
+
+  <p>
+    The analysis identified opportunities to modernize
+    Chicago's offensive approach, improve bench production
+    and reconsider the allocation of player salaries.
+    These findings informed a series of proposed roster
+    construction and personnel decisions.
+  </p>
+</section>
+
+<section>
+  <div class="eyebrow">02 / Data Architecture</div>
+  <h2>From raw data to strategic insight.</h2>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="eyebrow">01 / Acquisition</div>
+      <h3>Advanced player statistics</h3>
+      <p>
+        Individual Chicago and Boston player metrics,
+        including efficiency ratings, win shares,
+        shooting efficiency and rebounding percentages.
+      </p>
+    </div>
+
+    <div class="panel">
+      <div class="eyebrow">02 / Benchmarking</div>
+      <h3>League-level performance</h3>
+      <p>
+        Advanced team statistics filtered to Chicago,
+        Boston and the league average across 11
+        selected performance variables.
+      </p>
+    </div>
+
+    <div class="panel">
+      <div class="eyebrow">03 / Integration</div>
+      <h3>Contract and salary data</h3>
+      <p>
+        Chicago player salaries joined to advanced
+        player statistics to examine compensation
+        relative to on-court production.
+      </p>
+    </div>
+
+    <div class="panel">
+      <div class="eyebrow">04 / Analysis</div>
+      <h3>Comparative visualization</h3>
+      <p>
+        Heatmaps, radar charts and financial
+        comparisons translated statistical differences
+        into interpretable strategic findings.
+      </p>
+    </div>
+  </div>
+
+  <p class="caption">
+    SOURCE: Basketball-Reference.com · 2023–24 NBA season
+  </p>
+</section>
+
+<section>
+  <div class="eyebrow">03 / Championship Benchmarking</div>
+  <h2>The offensive philosophy gap.</h2>
+
+  <p>
+    One of the clearest differences between the two
+    organizations was their reliance on three-point
+    shooting. Boston led the league in three-point
+    attempt rate, while Chicago ranked second to last.
+  </p>
+
+  <div class="panel chart">
+    <div class="eyebrow">Three-point attempt rate</div>
+    <p class="caption">Percentage of total field goal attempts</p>
+
+    <div class="bar-row">
+      <div class="bar-label">
+        <span>Boston Celtics</span>
+        <strong>47.1%</strong>
+      </div>
+      <div class="track">
+        <div class="bar" style="width:94.2%;background:#b794ff"></div>
+      </div>
+    </div>
+
+    <div class="bar-row">
+      <div class="bar-label">
+        <span>Chicago Bulls</span>
+        <strong>35.8%</strong>
+      </div>
+      <div class="track">
+        <div class="bar" style="width:71.6%;background:#e45c70"></div>
+      </div>
+    </div>
+
+    <div class="axis">
+      <span>0%</span><span>10%</span><span>20%</span>
+      <span>30%</span><span>40%</span><span>50%</span>
+    </div>
+  </div>
+
+  <div class="callout">
+    <h3>11.3 percentage points</h3>
+    <p>
+      Chicago also trailed Boston in effective field
+      goal percentage, true shooting percentage,
+      margin of victory, net rating, pace and
+      offensive rating.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">04 / Roster Composition</div>
+  <h2>Beyond the starting five.</h2>
+
+  <p>
+    Player-level data was segmented into starters and
+    bench players to identify where Chicago's roster
+    differed most substantially from Boston's.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Unit</th>
+          <th>Dimension</th>
+          <th>Principal findings</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Starters</td>
+          <td>Offense</td>
+          <td>Chicago trailed in true shooting percentage.</td>
+        </tr>
+        <tr>
+          <td>Starters</td>
+          <td>Defense</td>
+          <td>Deficits in block percentage, defensive
+          win shares and defensive rebounding percentage.</td>
+        </tr>
+        <tr>
+          <td>Bench</td>
+          <td>Offense</td>
+          <td>Lower true shooting and assist percentages.</td>
+        </tr>
+        <tr>
+          <td>Bench</td>
+          <td>Defense</td>
+          <td>Relatively comparable defensive production.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tags">
+    <span class="tag">TS%</span>
+    <span class="tag">OWS</span>
+    <span class="tag">AST%</span>
+    <span class="tag">ORB%</span>
+    <span class="tag">BLK%</span>
+    <span class="tag">STL%</span>
+    <span class="tag">DWS</span>
+    <span class="tag">DRB%</span>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">05 / Financial Efficiency</div>
+  <h2>Production relative to compensation.</h2>
+
+  <p>
+    Advanced player statistics were merged with
+    contract data to examine how Chicago allocated
+    its financial resources relative to individual
+    player efficiency.
+  </p>
+
+  <div class="panel">
+    <div class="eyebrow">Custom efficiency indicator</div>
+    <div class="stat" style="font-size:clamp(23px,4vw,42px)">
+      PER / Salary × 1,000,000
+    </div>
+    <p>
+      Player Efficiency Rating per million dollars
+      of salary. Higher values indicate greater
+      measured efficiency relative to compensation.
+    </p>
+    <p class="caption">
+      This is a descriptive proxy, not a comprehensive
+      measure of financial return or player value.
+    </p>
+  </div>
+
+  <div class="grid" style="margin-top:16px">
+    <div class="panel">
+      <div class="eyebrow">Zach LaVine</div>
+      <div class="stat">15.1</div>
+      <p>
+        Player Efficiency Rating, approximately
+        equal to the league-average benchmark of 15,
+        despite being Chicago's highest-paid player.
+      </p>
+    </div>
+
+    <div class="panel">
+      <div class="eyebrow">Andre Drummond</div>
+      <h3>Compensation efficiency</h3>
+      <p>
+        Identified in the original analysis as a
+        particularly efficient contributor relative
+        to his salary.
+      </p>
+    </div>
+  </div>
+
+  <p class="caption">
+    The original salary comparison excluded selected
+    observations before plotting. PER does not fully
+    capture defensive impact, availability, playing
+    time or contractual constraints.
+  </p>
+</section>
+
+<section>
+  <div class="eyebrow">06 / Strategic Recommendations</div>
+  <h2>Building a more competitive roster.</h2>
+
+  <div class="recommendation">
+    <div class="rec-number">01</div>
+    <div>
+      <h3>Preserve productive interior players.</h3>
+      <p>
+        The original study recommended retaining
+        Andre Drummond and Nikola Vučević, with
+        particular emphasis on Drummond's production
+        relative to his compensation.
+      </p>
+    </div>
+  </div>
+
+  <div class="recommendation">
+    <div class="rec-number">02</div>
+    <div>
+      <h3>Reallocate veteran salary commitments.</h3>
+      <p>
+        The study proposed moving DeMar DeRozan
+        in favor of younger talent and smaller
+        contracts, creating a roster better aligned
+        with a long-term rebuilding strategy.
+      </p>
+    </div>
+  </div>
+
+  <div class="recommendation">
+    <div class="rec-number">03</div>
+    <div>
+      <h3>Prioritize perimeter shooting and playmaking.</h3>
+      <p>
+        Tyus Jones and Malcolm Brogdon were identified
+        as potential guard targets, based on shooting,
+        facilitation and offensive fit. The original
+        analysis considered moving Lonzo Ball as part
+        of a potential transaction.
+      </p>
+    </div>
+  </div>
+
+  <p class="caption">
+    HISTORICAL CONTEXT: These recommendations reproduce
+    the original 2024 case study. They do not represent
+    current NBA rosters, contracts or trade opportunities.
+  </p>
+</section>
+
+<section>
+  <div class="eyebrow">07 / Analytical Limitations</div>
+  <h2>Interpreting the findings.</h2>
+
+  <p>
+    This study uses a single-season observational
+    comparison against a championship-winning team.
+    The results identify performance differences but
+    do not establish causal relationships between
+    individual metrics and championship success.
+  </p>
+
+  <p>
+    Salary efficiency is evaluated using a simplified
+    PER-based indicator. The proposed roster moves
+    are strategic scenarios rather than validated
+    transactions or forecasts of future team performance.
+  </p>
+</section>
+
+<section>
+  <div class="eyebrow">08 / Research Materials</div>
+  <h2>Explore the original work.</h2>
+
+  <p>
+    Explore the original consulting deliverables,
+    analytical visualizations and Python notebooks
+    behind this case study.
+  </p>
+
+  <a class="resource" href="report.pdf" target="_blank" rel="noopener noreferrer">
+    <span>Original consulting report</span>
+    <span class="caption">PDF ↗</span>
+  </a>
+
+  <a class="resource" href="presentation.pdf" target="_blank" rel="noopener noreferrer">
+    <span>Consulting presentation</span>
+    <span class="caption">PDF ↗</span>
+  </a>
+
+  <a class="resource" href="analysis.html" target="_blank" rel="noopener noreferrer">
+    <span>Original Python analysis</span>
+    <span class="caption">HTML ↗</span>
+  </a>
+
+  <a class="resource"
+     href="https://github.com/aelkadi14/aelkadi14.github.io/tree/main/projects/chicago-bulls"
+     target="_blank" rel="noopener noreferrer">
+    <span>Source notebooks</span>
+    <span class="caption">GITHUB ↗</span>
+  </a>
+</section>
+
+</main>
+
+<footer>
+  <div>ADAM EL-KADI / SELECTED WORK</div>
+  <p>
+    Original research conducted collaboratively by
+    BullsEye Analysts: Adam El-Kadi, Sarah Cernugel
+    and Ryan Steffe, December 2024.
+    Academic consulting case study; not commissioned
+    by the Chicago Bulls.
+  </p>
+  <a href="../../work.html">← RETURN TO ALL PROJECTS</a>
+</footer>
+
+</body>
+</html>
