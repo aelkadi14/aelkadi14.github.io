@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -182,7 +181,7 @@ a:focus-visible, button:focus-visible {
     <a class="accent" href="work.html" aria-current="page">WORK</a>
     <a href="riemann.html">LAB</a>
     <a href="index.html#about">ABOUT</a>
-    <a href="https://github.com/aelkadi14">GITHUB ↗</a>
+    <a href="https://github.com/aelkadi14" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
   </div>
 </nav>
 
@@ -190,12 +189,12 @@ a:focus-visible, button:focus-visible {
   <header class="hero">
     <div class="eyebrow">Adam El-Kadi / Selected Work</div>
     <h1>From curiosity<br>to <span class="accent">capability.</span></h1>
-    <p>A collection of computational research, predictive intelligence,
-    statistical modeling and applied analytics. Exploring complex
-    problems through mathematics, technology and data.</p>
+    <p>An ever-growing collection of projects, academic works and independent
+    research spanning mathematics, computational science, machine learning,
+    strategy and sports intelligence.</p>
   </header>
 
-  <div class="filters" aria-label="Filter projects">
+  <div class="filters" role="group" aria-label="Filter projects">
     <button class="active" data-filter="all" aria-pressed="true">All work</button>
     <button data-filter="research" aria-pressed="false">Research</button>
     <button data-filter="science" aria-pressed="false">Space & Science</button>
@@ -258,7 +257,7 @@ const projects = [
     filters: ["ml", "business"],
     symbol: "P(x)",
     description: "Statistical and predictive modeling of workplace injury outcomes using occupational safety data.",
-    tags: ["R", "XGBoost", "Logistic Regression"],
+    tags: ["XGBoost", "NLP", "R"],
     url: "projects/osha/index.html"
   },
   {
@@ -276,7 +275,7 @@ const projects = [
     filters: ["sports", "ml"],
     symbol: "E(t)",
     description: "An investigation into professional football career longevity using player performance and injury data.",
-    tags: ["Python", "NLP", "Web Scraping"],
+    tags: ["R", "Python", "Mixed-effects Models"],
     url: "projects/nfl-longevity/index.html"
   },
   {
@@ -285,7 +284,7 @@ const projects = [
     filters: ["ml", "business"],
     symbol: "Aa",
     description: "An analysis of passenger reviews to understand sentiment and customer experience across airlines.",
-    tags: ["R", "NLP", "Web Scraping"],
+    tags: ["Python", "NLP", "Web Scraping"],
     url: "projects/airline-sentiment/index.html"
   },
   {
@@ -309,10 +308,10 @@ const projects = [
   {
     title: "College Football Rankings",
     category: "Sports Analytics",
-    filters: ["sports"],
+    filters: ["sports", "ml"],
     symbol: "#1",
     description: "An analytical exploration of college football rankings using FPI and CFP data.",
-    tags: ["R", "Rankings", "Statistics"],
+    tags: ["R", "XGBoost", "API Integration"],
     url: "projects/college-football/index.html"
   },
   {
@@ -334,7 +333,7 @@ function render(filter = "all") {
     p => filter === "all" || p.filters.includes(filter)
   );
 
- count.textContent = `${selected.length} ${selected.length === 1 ? "PROJECT" : "PROJECTS"}`;
+  count.textContent = `${selected.length} ${selected.length === 1 ? "PROJECT" : "PROJECTS"}`;
 
   container.innerHTML = selected.map(p => `
     <article class="project">
@@ -353,7 +352,7 @@ function render(filter = "all") {
         </div>
         ${p.url
           ? `<a class="project-link" href="${p.url}"
-                ${p.url.endsWith(".pdf") ? 'target="_blank" rel="noopener noreferrer"' : ""}>
+                target="_blank" rel="noopener noreferrer">
                 ${p.url.endsWith(".pdf") ? "Read paper (PDF) ↗" : "Explore project ↗"}
               </a>`
           : `<span class="project-link pending">Publication pending</span>`
