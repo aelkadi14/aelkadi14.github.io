@@ -1,10 +1,498 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Workplace Injury Prediction | Adam El-Kadi</title><style>
-:root{color-scheme:dark;--bg:#100e15;--panel:#17131e;--ink:#f2eef8;--muted:#aaa4b5;--accent:#b794ff;--line:#383141}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}nav,main,footer{max-width:1400px;margin:auto;padding:24px 5vw}nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}nav div{display:flex;gap:18px;font-size:12px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.logo{font-size:28px;font-weight:bold;color:var(--ink)}.eyebrow,.caption{font:12px monospace;line-height:1.6;color:var(--accent);letter-spacing:1px}.caption{color:var(--muted);letter-spacing:0}header{padding:65px 0 40px}h1{font-size:clamp(44px,7vw,94px);line-height:1;letter-spacing:-.06em;font-weight:500;margin:24px 0}h1 span,.stat{color:var(--accent)}h2{font-size:clamp(28px,4vw,46px);letter-spacing:-.04em;font-weight:500}h3{font-weight:500}p{color:var(--muted);line-height:1.8;max-width:900px}section{padding:40px 0;border-top:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}.panel,figure{background:var(--panel);border:1px solid var(--line);padding:24px;margin:0}.stat{font-size:clamp(32px,5vw,58px);letter-spacing:-.05em;margin:12px 0}.tags{display:flex;gap:8px;flex-wrap:wrap}.tags span{border:1px solid var(--line);padding:8px 12px;font:11px monospace;color:var(--muted)}figure{margin:16px 0}figure img{width:100%;height:auto;display:block;background:white}figcaption{margin-top:15px;color:var(--muted);line-height:1.6}.resource{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line)}@media(max-width:600px){nav div{gap:10px;font-size:10px}header{padding-top:35px}figure{padding:10px}}</style></head><body>
-<nav><a class="logo" href="../../index.html">AE<span style="color:#b794ff">.</span></a><div><a href="../../index.html">HOME</a><a href="../../work.html">WORK</a><a href="../../riemann.html">LAB</a><a href="https://github.com/aelkadi14">GITHUB ↗</a></div></nav><main><header><a class="caption" href="../../work.html">← ALL PROJECTS</a><p class="eyebrow">03 / Predictive Analytics</p><h1>Workplace injuries.<br><span>Predictive intelligence.</span></h1><p>Using occupational injury narratives and gradient-boosted models to investigate employee absence after workplace incidents.</p><p class="caption">ADAM EL-KADI / COLLABORATIVE CASE STUDY</p><div class="tags"><span>Python NLP</span><span>R</span><span>TF-IDF</span><span>XGBoost</span><span>SHAP</span></div></header>
-<section><div class="grid"><div class="panel"><div class="eyebrow">Original data</div><div class="stat">900,000+</div><p>Records reported in the original study.</p></div><div class="panel"><div class="eyebrow">Modeling sample</div><div class="stat">30,000</div><p>Reported sample before further filtering.</p></div><div class="panel"><div class="eyebrow">Modeling tasks</div><div class="stat">2</div><p>Absence classification and conditional duration regression.</p></div></div></section>
-<section><div class="eyebrow">01 / Executive summary</div><h2>Understanding the impact of injury.</h2><p>Using OSHA incident records, the study explored how injury characteristics, industry, location and work timing relate to employee absence. The objective was to inform safety planning and the assessment of potential productivity losses, not to establish causal effects or predict injury incidence.</p></section>
-<section><div class="eyebrow">02 / Methodology</div><h2>From narrative to prediction.</h2><div class="grid"><div class="panel"><h3>01 / Text processing</h3><p>The report describes lowercasing, tokenization, lemmatization, stop-word removal and TF-IDF vectorization in Python to derive injury types and affected body parts.</p></div><div class="panel"><h3>02 / Feature engineering</h3><p>Convert shift times to numeric hours, encode categorical variables and derive a binary absence target from days away from work.</p></div><div class="panel"><h3>03 / Classification</h3><p>Binary XGBoost, a 70/30 split, learning-rate experiments and class-weight tuning. The final fit does not explicitly retain the class weight.</p></div><div class="panel"><h3>04 / Regression</h3><p>XGBoost regression on positive absence durations, with code for RMSE, MAE and R-squared evaluation. SHAP analysis explores feature contributions.</p></div></div></section>
-<section><div class="eyebrow">03 / Original results</div><h2>Explaining model behavior.</h2><p>The report identifies days transferred to another role, shift timing, industry and geography as influential model inputs. These associations are not evidence of causal injury risk.</p><figure><img src="figure-000.png" alt="Original binary model feature contribution chart" loading="lazy"><figcaption>Figure 1 — Original report: binary XGBoost analysis.</figcaption></figure><figure><img src="figure-001.png" alt="Original regression analysis chart" loading="lazy"><figcaption>Figure 2 — Original report: regression analysis.</figcaption></figure><figure><img src="figure-003.png" alt="Original waterfall chart of predictor contributions" loading="lazy"><figcaption>Figure 3 — Original report: waterfall explanation for an individual prediction.</figcaption></figure></section>
-<section><div class="eyebrow">04 / Business implications</div><h2>From insights to safety planning.</h2><p>The study proposes exploring industry-specific safety measures, shift scheduling and regional differences. These are hypotheses for further investigation, rather than validated interventions or quantified savings.</p></section>
-<section><div class="eyebrow">05 / Limitations</div><h2>What the models can and cannot establish.</h2><p>Days transferred and other post-incident outcomes may not be available at the intended prediction time, creating potential target leakage. A prospective model should exclude unavailable information and use temporal validation. The original scripts do not provide verified held-out performance values in the supplied materials; the regression script ends with a note that a naive model is better. The sample sizes described in the report are not independently reproduced here. The scripts contain local input paths and are preserved as historical source code, not a runnable deployment. The Python text-processing source was not included.</p></section>
-<section><div class="eyebrow">06 / Research materials</div><h2>Explore the original work.</h2><a class="resource" href="report.pdf" target="_blank" rel="noopener">Original research report <span>PDF ↗</span></a><a class="resource" href="https://github.com/aelkadi14/aelkadi14.github.io/blob/main/projects/osha/binary.R" target="_blank" rel="noopener">Binary XGBoost source <span>R ↗</span></a><a class="resource" href="https://github.com/aelkadi14/aelkadi14.github.io/blob/main/projects/osha/regression.R" target="_blank" rel="noopener">Regression XGBoost source <span>R ↗</span></a></section></main><footer><p class="caption">ADAM EL-KADI / SELECTED WORK</p><p>Original team: Adam El-Kadi, Jackson Dennies, Alaina Brady and Kristen Shanahan. The original report credits Alaina and Kristen for R code and all four authors for the report and slides.</p><a href="../../work.html">← RETURN TO ALL PROJECTS</a></footer></body></html>
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Workplace Injury Prediction | Adam El-Kadi</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #100e15;
+      --panel: #17131e;
+      --ink: #f2eef8;
+      --muted: #aaa4b5;
+      --accent: #b794ff;
+      --line: #383141;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    nav, main, footer {
+      max-width: 1400px;
+      margin: auto;
+      padding: 24px 5vw;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav div {
+      display: flex;
+      gap: 18px;
+      font-size: 12px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: var(--ink);
+    }
+
+    .eyebrow, .caption {
+      font: 12px monospace;
+      line-height: 1.6;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    .caption {
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+
+    header {
+      padding: 65px 0 40px;
+    }
+
+    h1 {
+      font-size: clamp(44px, 7vw, 94px);
+      line-height: 1;
+      letter-spacing: -.06em;
+      font-weight: 500;
+      margin: 24px 0;
+    }
+
+    h1 span, .stat {
+      color: var(--accent);
+    }
+
+    h2 {
+      font-size: clamp(28px, 4vw, 46px);
+      letter-spacing: -.04em;
+      font-weight: 500;
+    }
+
+    h3 {
+      font-weight: 500;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 900px;
+    }
+
+    section {
+      padding: 40px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 240px), 1fr)
+      );
+      gap: 16px;
+    }
+
+    .panel, figure {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 24px;
+      margin: 0;
+    }
+
+    .stat {
+      font-size: clamp(32px, 5vw, 58px);
+      letter-spacing: -.05em;
+      margin: 12px 0;
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tags span {
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      font: 11px monospace;
+      color: var(--muted);
+    }
+
+    figure {
+      margin: 16px 0;
+    }
+
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: white;
+    }
+
+    figcaption {
+      margin-top: 15px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .resource {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .resource:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .resource .caption {
+      flex-shrink: 0;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 600px) {
+      nav div {
+        gap: 10px;
+        font-size: 10px;
+      }
+
+      header {
+        padding-top: 35px;
+      }
+
+      figure {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<nav>
+  <a class="logo" href="../../index.html">
+    AE<span style="color:#b794ff">.</span>
+  </a>
+
+  <div>
+    <a href="../../index.html">HOME</a>
+    <a href="../../work.html">WORK</a>
+    <a href="../../riemann.html">LAB</a>
+    <a
+      href="https://github.com/aelkadi14"
+      target="_blank"
+      rel="noopener noreferrer"
+    >GITHUB ↗</a>
+  </div>
+</nav>
+
+<main>
+
+  <header>
+    <a class="caption" href="../../work.html">
+      ← ALL PROJECTS
+    </a>
+
+    <p class="eyebrow">05 / Predictive Analytics</p>
+
+    <h1>
+      Workplace injuries.<br>
+      <span>Predictive intelligence.</span>
+    </h1>
+
+    <p>
+      Using occupational injury narratives and gradient-boosted
+      models to investigate employee absence after workplace
+      incidents.
+    </p>
+
+    <p class="caption">
+      ADAM EL-KADI / COLLABORATIVE CASE STUDY
+    </p>
+
+    <div class="tags">
+      <span>Python NLP</span>
+      <span>R</span>
+      <span>TF-IDF</span>
+      <span>XGBoost</span>
+      <span>SHAP</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="grid">
+
+      <div class="panel">
+        <div class="eyebrow">Original data</div>
+        <div class="stat">900,000+</div>
+        <p>Records reported in the original study.</p>
+      </div>
+
+      <div class="panel">
+        <div class="eyebrow">Modeling sample</div>
+        <div class="stat">30,000</div>
+        <p>Reported sample before further filtering.</p>
+      </div>
+
+      <div class="panel">
+        <div class="eyebrow">Modeling tasks</div>
+        <div class="stat">2</div>
+        <p>
+          Absence classification and conditional duration
+          regression.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">01 / Executive summary</div>
+
+    <h2>Understanding the impact of injury.</h2>
+
+    <p>
+      Using OSHA incident records, the study explored how
+      injury characteristics, industry, location and work
+      timing relate to employee absence. The objective was
+      to inform safety planning and the assessment of
+      potential productivity losses, not to establish causal
+      effects or predict injury incidence.
+    </p>
+  </section>
+
+  <section>
+    <div class="eyebrow">02 / Methodology</div>
+
+    <h2>From narrative to prediction.</h2>
+
+    <div class="grid">
+
+      <div class="panel">
+        <h3>01 / Text processing</h3>
+
+        <p>
+          The report describes lowercasing, tokenization,
+          lemmatization, stop-word removal and TF-IDF
+          vectorization in Python to derive injury types
+          and affected body parts.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3>02 / Feature engineering</h3>
+
+        <p>
+          Convert shift times to numeric hours, encode
+          categorical variables and derive a binary absence
+          target from days away from work.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3>03 / Classification</h3>
+
+        <p>
+          Binary XGBoost, a 70/30 split, learning-rate
+          experiments and class-weight tuning. The final
+          fit does not explicitly retain the class weight.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3>04 / Regression</h3>
+
+        <p>
+          XGBoost regression on positive absence durations,
+          with code for RMSE, MAE and R-squared evaluation.
+          SHAP analysis explores feature contributions.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">03 / Original results</div>
+
+    <h2>Explaining model behavior.</h2>
+
+    <p>
+      The report identifies days transferred to another role,
+      shift timing, industry and geography as influential
+      model inputs. These associations are not evidence of
+      causal injury risk.
+    </p>
+
+    <figure>
+      <img
+        src="figure-000.png"
+        alt="Original binary model feature contribution chart"
+        loading="lazy"
+      >
+      <figcaption>
+        Figure 1 — Original report: binary XGBoost analysis.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img
+        src="figure-001.png"
+        alt="Original regression analysis chart"
+        loading="lazy"
+      >
+      <figcaption>
+        Figure 2 — Original report: regression analysis.
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img
+        src="figure-003.png"
+        alt="Original waterfall chart of predictor contributions"
+        loading="lazy"
+      >
+      <figcaption>
+        Figure 3 — Original report: waterfall explanation
+        for an individual prediction.
+      </figcaption>
+    </figure>
+
+  </section>
+
+  <section>
+    <div class="eyebrow">04 / Business implications</div>
+
+    <h2>From insights to safety planning.</h2>
+
+    <p>
+      The study proposes exploring industry-specific safety
+      measures, shift scheduling and regional differences.
+      These are hypotheses for further investigation, rather
+      than validated interventions or quantified savings.
+    </p>
+  </section>
+
+  <section>
+    <div class="eyebrow">05 / Limitations</div>
+
+    <h2>What the models can and cannot establish.</h2>
+
+    <p>
+      Days transferred and other post-incident outcomes may
+      not be available at the intended prediction time,
+      creating potential target leakage. A prospective model
+      should exclude unavailable information and use
+      temporal validation.
+    </p>
+
+    <p>
+      The original scripts do not provide verified held-out
+      performance values in the supplied materials; the
+      regression script ends with a note that a naive model
+      is better. The sample sizes described in the report
+      are not independently reproduced here.
+    </p>
+
+    <p>
+      The scripts contain local input paths and are preserved
+      as historical source code, not a runnable deployment.
+      The Python text-processing source was not included.
+    </p>
+  </section>
+
+  <section>
+    <div class="eyebrow">06 / Research materials</div>
+
+    <h2>Explore the original work.</h2>
+
+    <a
+      class="resource"
+      href="report.pdf"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>Original research report</span>
+      <span class="caption">PDF ↗</span>
+    </a>
+
+    <a
+      class="resource"
+      href="https://github.com/aelkadi14/aelkadi14.github.io/blob/main/projects/osha/binary.R"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>Binary XGBoost source</span>
+      <span class="caption">R ↗</span>
+    </a>
+
+    <a
+      class="resource"
+      href="https://github.com/aelkadi14/aelkadi14.github.io/blob/main/projects/osha/regression.R"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>Regression XGBoost source</span>
+      <span class="caption">R ↗</span>
+    </a>
+
+  </section>
+
+</main>
+
+<footer>
+  <p class="caption">ADAM EL-KADI / SELECTED WORK</p>
+
+  <p>
+    Original team: Adam El-Kadi, Jackson Dennies,
+    Alaina Brady and Kristen Shanahan.
+  </p>
+
+  <a href="../../work.html">
+    ← RETURN TO ALL PROJECTS
+  </a>
+</footer>
+
+</body>
+</html>
